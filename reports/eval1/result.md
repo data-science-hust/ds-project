@@ -66,7 +66,7 @@
 | **P8** | P9 | 155 | 72.26% | 0.4638 | 27.74% |
 
 **Data validation note:** `gold_summary.csv` reports
-`needs_adjudication = 319`, whereas `human_summary(1).csv` reports
+`needs_adjudication = 319`, whereas `human_summary.csv` reports
 `adjudication_n = 320`. Both values are retained in this report. The
 counting definitions or filtering procedure should be checked if these
 two fields are expected to match.
@@ -203,7 +203,7 @@ include `tuoitre` and `dantri`. The lower-performing categories include
 prioritized for further inspection, while taking their sample sizes and
 label distributions into account.
 
-*Note: Category names have been translated into English for readability.
+*Note: Category names have been translated into English.
 Original article titles in the error examples below are retained in
 Vietnamese to preserve the source data.*
 
