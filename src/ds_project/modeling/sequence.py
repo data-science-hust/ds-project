@@ -45,6 +45,9 @@ class EmbeddingCoverage:
     pretrained_words: int
     oov_words: int
     oov_tokens: tuple[str, ...] = ()
+    exact_pretrained_words: int | None = None
+    subtoken_recovered_words: int = 0
+    subtoken_recovered_tokens: tuple[str, ...] = ()
 
     @property
     def rate(self) -> float:
@@ -57,18 +60,45 @@ class EmbeddingCoverage:
         return self.rate
 
     @property
+    def exact_coverage_rate(self) -> float:
+        if self.vocabulary_size == 0:
+            return 0.0
+        exact = (
+            self.exact_pretrained_words
+            if self.exact_pretrained_words is not None
+            else self.pretrained_words - self.subtoken_recovered_words
+        )
+        return exact / self.vocabulary_size
+
+    @property
+    def subtoken_recovery_rate(self) -> float:
+        if self.vocabulary_size == 0:
+            return 0.0
+        return self.subtoken_recovered_words / self.vocabulary_size
+
+    @property
     def oov_rate(self) -> float:
         if self.vocabulary_size == 0:
             return 0.0
         return self.oov_words / self.vocabulary_size
 
     def to_dict(self, sample_limit: int = 50) -> dict[str, object]:
+        exact = (
+            self.exact_pretrained_words
+            if self.exact_pretrained_words is not None
+            else self.pretrained_words - self.subtoken_recovered_words
+        )
         return {
             "vocabulary_size": self.vocabulary_size,
             "pretrained_words": self.pretrained_words,
+            "exact_pretrained_words": exact,
+            "subtoken_recovered_words": self.subtoken_recovered_words,
             "oov_words": self.oov_words,
             "coverage_rate": round(self.coverage_rate, 6),
+            "exact_coverage_rate": round(self.exact_coverage_rate, 6),
+            "subtoken_recovery_rate": round(self.subtoken_recovery_rate, 6),
             "oov_rate": round(self.oov_rate, 6),
+            "sample_subtoken_recovered": list(self.subtoken_recovered_tokens[:sample_limit]),
             "sample_oov_tokens": list(self.oov_tokens[:sample_limit]),
         }
 
@@ -146,12 +176,28 @@ def select_max_length(
     return max(1, min(selected, maximum))
 
 
+def _expand_subtoken_candidates(tokens: Iterable[str]) -> set[str]:
+    expanded: set[str] = set()
+    for token in tokens:
+        expanded.add(token)
+        if "_" in token:
+            parts = [p for p in token.split("_") if p]
+            n = len(parts)
+            for start in range(n):
+                for end in range(start + 1, n + 1):
+                    if start == 0 and end == n:
+                        continue
+                    expanded.add("_".join(parts[start:end]))
+    return expanded
+
+
 def load_word2vec_format(
     path: str | Path,
     vocabulary: Iterable[str] | None = None,
     *,
     encoding: str = "utf-8",
     limit: int | None = None,
+    include_subtokens: bool = True,
 ) -> dict[str, np.ndarray]:
     path = Path(path)
     if not path.exists():
@@ -160,10 +206,11 @@ def load_word2vec_format(
     vocab_set: set[str] | None = None
     vocab_lower: set[str] | None = None
     if vocabulary is not None:
-        vocab_set = {
+        raw_vocab = {
             t[len(RESERVED_ESCAPE):] if t.startswith(RESERVED_ESCAPE) else t
             for t in vocabulary
         }
+        vocab_set = _expand_subtoken_candidates(raw_vocab) if include_subtokens else raw_vocab
         vocab_lower = {t.lower() for t in vocab_set}
 
     opener = gzip.open if str(path).endswith(".gz") else open
@@ -186,18 +233,20 @@ def load_word2vec_format(
                     except ValueError:
                         pass
 
-        for line_no, line in enumerate(f, start=1):
+        for line in f:
             if limit is not None and len(vectors) >= limit:
                 break
-            parts = line.strip().split()
-            if len(parts) < 2:
+            head = line.split(None, 1)
+            if len(head) < 2:
                 continue
-            word = parts[0]
+            word, rest = head
             if vocab_set is not None:
                 if word not in vocab_set and (not vocab_lower or word.lower() not in vocab_lower):
                     continue
             try:
-                vectors[word] = np.asarray(parts[1:], dtype=np.float32)
+                vec = np.fromstring(rest, sep=" ", dtype=np.float32)
+                if vec.size > 0:
+                    vectors[word] = vec
             except ValueError:
                 continue
 
@@ -323,6 +372,104 @@ class SequencePreprocessor:
             return 0.0
         return sum(length > self.max_length for length in lengths) / len(lengths)
 
+    @staticmethod
+    def _lookup_vector(
+        token: str,
+        vectors: VectorStore | Mapping[str, object],
+        *,
+        fallback_lowercase: bool,
+        inferred_size: int,
+    ) -> np.ndarray | None:
+        lookup_token: str | None = None
+        if token in vectors:
+            lookup_token = token
+        elif fallback_lowercase and token.lower() in vectors:
+            lookup_token = token.lower()
+        if lookup_token is None:
+            return None
+        vector = np.asarray(vectors[lookup_token], dtype=np.float32)
+        if vector.shape != (inferred_size,):
+            raise ValueError(
+                f"embedding for {lookup_token!r} has shape {vector.shape}; "
+                f"expected ({inferred_size},)"
+            )
+        if not np.isfinite(vector).all():
+            raise ValueError(f"embedding for {lookup_token!r} contains non-finite values")
+        return vector
+
+    @staticmethod
+    def _is_title_case_proper_noun(parts: list[str], token: str) -> bool:
+        return (
+            len(parts) >= 2
+            and not token.isupper()
+            and all(p[0].isupper() for p in parts if p)
+        )
+
+    @classmethod
+    def _compose_subtoken_vector(
+        cls,
+        token: str,
+        vectors: VectorStore | Mapping[str, object],
+        *,
+        fallback_lowercase: bool,
+        inferred_size: int,
+        min_subtoken_coverage: float,
+        skip_proper_noun_subtokens: bool,
+        renormalize_subtokens: bool,
+    ) -> np.ndarray | None:
+        if "_" not in token:
+            return None
+        parts = [p for p in token.split("_") if p]
+        n = len(parts)
+        if n < 2:
+            return None
+        if skip_proper_noun_subtokens and cls._is_title_case_proper_noun(parts, token):
+            return None
+
+        # Greedy longest-span matching recovers multi-word sub-compounds
+        # (e.g., "Phó_Chủ_tịch" -> "phó" + "chủ_tịch") before falling back to syllables.
+        matched_vectors: list[tuple[np.ndarray, int]] = []
+        matched_syllables = 0
+        idx = 0
+        while idx < n:
+            found_span: tuple[np.ndarray, int] | None = None
+            max_end = n - 1 if idx == 0 else n
+            for end in range(max_end, idx, -1):
+                span = "_".join(parts[idx:end])
+                vec = cls._lookup_vector(
+                    span,
+                    vectors,
+                    fallback_lowercase=fallback_lowercase,
+                    inferred_size=inferred_size,
+                )
+                if vec is not None:
+                    found_span = (vec, end - idx)
+                    break
+            if found_span is not None:
+                matched_vectors.append(found_span)
+                matched_syllables += found_span[1]
+                idx += found_span[1]
+            else:
+                idx += 1
+
+        if matched_syllables == 0 or (matched_syllables / n) < min_subtoken_coverage:
+            return None
+
+        weighted_sum = np.zeros(inferred_size, dtype=np.float64)
+        weighted_norm_sum = 0.0
+        for vec, weight in matched_vectors:
+            vec64 = vec.astype(np.float64)
+            weighted_sum += vec64 * weight
+            weighted_norm_sum += float(np.linalg.norm(vec64)) * weight
+
+        composed = weighted_sum / matched_syllables
+        if renormalize_subtokens:
+            composed_norm = float(np.linalg.norm(composed))
+            target_norm = weighted_norm_sum / matched_syllables
+            if composed_norm > 1e-12 and target_norm > 0.0:
+                composed = composed * (target_norm / composed_norm)
+        return composed.astype(np.float32)
+
     def build_embedding_matrix(
         self,
         vectors: VectorStore | Mapping[str, object],
@@ -331,10 +478,17 @@ class SequencePreprocessor:
         seed: int = 2026,
         random_scale: float = 0.05,
         fallback_lowercase: bool = True,
+        fallback_subtokens: bool = True,
+        min_subtoken_coverage: float = 1.0,
+        skip_proper_noun_subtokens: bool = True,
+        renormalize_subtokens: bool = True,
+        init_unk_from_mean: bool = True,
     ) -> tuple[np.ndarray, EmbeddingCoverage]:
         self._require_fitted()
         if random_scale < 0:
             raise ValueError("random_scale must be non-negative")
+        if not 0.0 < min_subtoken_coverage <= 1.0:
+            raise ValueError("min_subtoken_coverage must be in (0, 1]")
         inferred_size = vector_size
         if inferred_size is None:
             inferred_size = getattr(vectors, "vector_size", None)
@@ -350,7 +504,9 @@ class SequencePreprocessor:
             0.0, random_scale, size=(self.vocabulary_size, inferred_size)
         ).astype(np.float32)
         matrix[PAD_ID] = 0.0
-        covered = 0
+        exact_covered = 0
+        exact_sum = np.zeros(inferred_size, dtype=np.float64)
+        subtoken_recovered: list[str] = []
         oov_tokens: list[str] = []
 
         for token, index in self.token_to_id.items():
@@ -358,33 +514,48 @@ class SequencePreprocessor:
                 continue
             vector_token = token[len(RESERVED_ESCAPE):] if token.startswith(RESERVED_ESCAPE) else token
 
-            lookup_token: str | None = None
-            if vector_token in vectors:
-                lookup_token = vector_token
-            elif fallback_lowercase and vector_token.lower() in vectors:
-                lookup_token = vector_token.lower()
-
-            if lookup_token is None:
-                oov_tokens.append(vector_token)
+            vector = self._lookup_vector(
+                vector_token,
+                vectors,
+                fallback_lowercase=fallback_lowercase,
+                inferred_size=inferred_size,
+            )
+            if vector is not None:
+                matrix[index] = vector
+                exact_sum += vector.astype(np.float64)
+                exact_covered += 1
                 continue
 
-            vector = np.asarray(vectors[lookup_token], dtype=np.float32)
-            if vector.shape != (inferred_size,):
-                raise ValueError(
-                    f"embedding for {lookup_token!r} has shape {vector.shape}; "
-                    f"expected ({inferred_size},)"
+            if fallback_subtokens:
+                composed = self._compose_subtoken_vector(
+                    vector_token,
+                    vectors,
+                    fallback_lowercase=fallback_lowercase,
+                    inferred_size=inferred_size,
+                    min_subtoken_coverage=min_subtoken_coverage,
+                    skip_proper_noun_subtokens=skip_proper_noun_subtokens,
+                    renormalize_subtokens=renormalize_subtokens,
                 )
-            if not np.isfinite(vector).all():
-                raise ValueError(f"embedding for {lookup_token!r} contains non-finite values")
-            matrix[index] = vector
-            covered += 1
+                if composed is not None:
+                    matrix[index] = composed
+                    subtoken_recovered.append(vector_token)
+                    continue
+
+            oov_tokens.append(vector_token)
+
+        if init_unk_from_mean and exact_covered > 0:
+            matrix[UNK_ID] = (exact_sum / exact_covered).astype(np.float32)
 
         vocabulary_words = self.vocabulary_size - 2
+        total_covered = exact_covered + len(subtoken_recovered)
         return matrix, EmbeddingCoverage(
             vocabulary_size=vocabulary_words,
-            pretrained_words=covered,
-            oov_words=vocabulary_words - covered,
+            pretrained_words=total_covered,
+            oov_words=vocabulary_words - total_covered,
             oov_tokens=tuple(oov_tokens),
+            exact_pretrained_words=exact_covered,
+            subtoken_recovered_words=len(subtoken_recovered),
+            subtoken_recovered_tokens=tuple(subtoken_recovered),
         )
 
     def save(self, path: str | Path) -> None:
