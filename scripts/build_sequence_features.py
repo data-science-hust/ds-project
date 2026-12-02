@@ -8,7 +8,15 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from ds_project.modeling.sequence import (SequencePreprocessor, load_word2vec_format, segment_vietnamese, select_max_length)
+from ds_project.modeling.sequence import (
+    PAD_ID,
+    RESERVED_ESCAPE,
+    UNK_ID,
+    SequencePreprocessor,
+    load_word2vec_format,
+    segment_vietnamese,
+    select_max_length,
+)
 
 SPLITS = ("train", "dev", "test_seen", "test_unseen")
 
@@ -65,6 +73,13 @@ def build_features(
         else str(dataset_path)
     )
 
+    vocab_words = [
+        (t[len(RESERVED_ESCAPE):] if t.startswith(RESERVED_ESCAPE) else t)
+        for t, idx in preprocessor.token_to_id.items()
+        if idx >= 2
+    ]
+    case_duplicates = len(vocab_words) - len({w.lower() for w in vocab_words})
+
     report: dict[str, object] = {
         "dataset": rel_dataset_path,
         "tokenizer": "PyVi ViTokenizer",
@@ -76,11 +91,14 @@ def build_features(
         "max_length": max_length,
         "min_frequency": min_frequency,
         "vocabulary_size_including_reserved_tokens": preprocessor.vocabulary_size,
+        "case_duplicate_vocab_tokens": case_duplicates,
+        "case_duplicate_rate": round(case_duplicates / len(vocab_words), 6) if vocab_words else 0.0,
         "splits": {},
         "embeddings": None,
     }
 
     split_report: dict[str, dict[str, object]] = {}
+    split_batches: dict[str, tuple[np.ndarray, np.ndarray]] = {}
     for split, frame in frames.items():
         batch = preprocessor.transform(segmented_frames[split])
         np.savez_compressed(
@@ -89,18 +107,62 @@ def build_features(
             token_ids=batch.token_ids,
             lengths=batch.lengths,
         )
+        split_batches[split] = (batch.token_ids, batch.lengths)
+        total_tokens = int(batch.lengths.sum())
+        unk_tokens = int((batch.token_ids == UNK_ID).sum())
         split_report[split] = {
             "records": len(frame),
-            "truncation_rate": batch.truncation_rate,
+            "truncation_rate": round(batch.truncation_rate, 6),
+            "total_tokens": total_tokens,
+            "unk_tokens": unk_tokens,
+            "unk_token_rate": round(unk_tokens / total_tokens, 6) if total_tokens > 0 else 0.0,
             "features": f"{split}.npz",
         }
     report["splits"] = split_report
 
     if embeddings_path is not None:
-        vectors = load_word2vec_format(embeddings_path, vocabulary=preprocessor.token_to_id.keys())
-        embedding_matrix, coverage = preprocessor.build_embedding_matrix(vectors, fallback_lowercase=True)
+        vectors = load_word2vec_format(
+            embeddings_path,
+            vocabulary=preprocessor.token_to_id.keys(),
+            include_subtokens=True,
+        )
+        embedding_matrix, coverage = preprocessor.build_embedding_matrix(
+            vectors,
+            fallback_lowercase=True,
+            fallback_subtokens=True,
+            min_subtoken_coverage=1.0,
+            skip_proper_noun_subtokens=True,
+            renormalize_subtokens=True,
+            init_unk_from_mean=True,
+        )
         np.save(output_dir / "embedding_matrix.npy", embedding_matrix)
+
+        oov_token_set = set(coverage.oov_tokens)
+        oov_id_mask = np.zeros(preprocessor.vocabulary_size, dtype=bool)
+        oov_id_mask[UNK_ID] = True
+        for token, idx in preprocessor.token_to_id.items():
+            if idx < 2:
+                continue
+            raw_token = token[len(RESERVED_ESCAPE):] if token.startswith(RESERVED_ESCAPE) else token
+            if raw_token in oov_token_set:
+                oov_id_mask[idx] = True
+
+        split_token_oov: dict[str, dict[str, object]] = {}
+        for split, (token_ids, lengths) in split_batches.items():
+            total_tokens = int(lengths.sum())
+            non_pad_mask = token_ids != PAD_ID
+            oov_tokens_count = int(oov_id_mask[token_ids[non_pad_mask]].sum())
+            oov_tok_rate = round(oov_tokens_count / total_tokens, 6) if total_tokens > 0 else 0.0
+            split_report[split]["phow2v_oov_token_rate"] = oov_tok_rate
+            split_token_oov[split] = {
+                "total_tokens": total_tokens,
+                "unk_token_rate": split_report[split]["unk_token_rate"],
+                "phow2v_oov_tokens": oov_tokens_count,
+                "phow2v_oov_token_rate": oov_tok_rate,
+            }
+
         oov_dict = coverage.to_dict()
+        oov_dict["split_token_oov"] = split_token_oov
         (output_dir / "oov_report.json").write_text(
             json.dumps(oov_dict, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
@@ -109,6 +171,12 @@ def build_features(
             "path": str(embeddings_path),
             "matrix_file": "embedding_matrix.npy",
             "vector_dim": int(embedding_matrix.shape[1]),
+            "fallback_lowercase": True,
+            "fallback_subtokens": True,
+            "min_subtoken_coverage": 1.0,
+            "skip_proper_noun_subtokens": True,
+            "renormalize_subtokens": True,
+            "init_unk_from_mean": True,
             "coverage": oov_dict,
         }
 
@@ -128,7 +196,7 @@ def main() -> None:
     parser.add_argument("--embeddings-path", type=Path, default=None, help="Optional path to PhoW2V/word2vec file.")
     parser.add_argument("--length-percentile", type=float, default=99.0)
     parser.add_argument("--max-length-cap", type=int, default=256)
-    parser.add_argument("--min-frequency", type=int, default=1)
+    parser.add_argument("--min-frequency", type=int, default=2)
     parser.add_argument("--replace", action="store_true")
     args = parser.parse_args()
     report = build_features(
