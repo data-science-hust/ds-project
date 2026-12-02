@@ -11,16 +11,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from ds_project.modeling.sequence import (
-    PAD_ID,
-    UNK_ID,
-    SequencePreprocessor,
-    load_sequence_split,
-    load_word2vec_format,
-    normalize_title,
-    segment_vietnamese_text,
-    select_max_length,
-)
+from ds_project.modeling.sequence import (PAD_ID, UNK_ID, SequencePreprocessor, load_sequence_split, load_word2vec_format, normalize_title, segment_vietnamese_text, select_max_length)
 
 def words(text: str) -> list[str]:
     return normalize_title(text).split()
@@ -34,6 +25,12 @@ class SequencePreprocessorTests(unittest.TestCase):
         dirty = "\u200b\u200b'Cô tiên từ thiện'\ufeff Nguyễn Đỗ Trúc Phương\u00ad..."
         expected = "'Cô tiên từ thiện' Nguyễn Đỗ Trúc Phương..."
         self.assertEqual(normalize_title(dirty), expected)
+
+    def test_normalization_applies_vietnamese_tone_normalization(self):
+        self.assertEqual(
+            normalize_title("Văn hóa hòa bình, khỏe mạnh và THỦY sản!"),
+            "Văn hoá hoà bình, khoẻ mạnh và THUỶ sản!",
+        )
 
     def test_fit_uses_only_supplied_training_text_and_is_deterministic(self):
         first = SequencePreprocessor(5).fit(["zeta alpha", "alpha beta"], segmenter=words)

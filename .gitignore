@@ -13,8 +13,9 @@ dist/
 .env.*
 !.env.example
 
-# Data and reports are committed; only the crawler working directory is not.
+# Data and reports are committed; only the crawler working directory and raw pretrained embeddings are not.
 /data/crawl_work/
+/data/processed/embeddings/
 
 # Checkpoints and models are not committed; only the final model artifacts are.
 /models/
