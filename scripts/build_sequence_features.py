@@ -8,12 +8,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from ds_project.modeling.sequence import (
-    SequencePreprocessor,
-    load_word2vec_format,
-    segment_vietnamese,
-    select_max_length,
-)
+from ds_project.modeling.sequence import (SequencePreprocessor, load_word2vec_format, segment_vietnamese, select_max_length)
 
 SPLITS = ("train", "dev", "test_seen", "test_unseen")
 
@@ -73,7 +68,7 @@ def build_features(
     report: dict[str, object] = {
         "dataset": rel_dataset_path,
         "tokenizer": "PyVi ViTokenizer",
-        "normalization": "Unicode NFC; clean invisible chars; collapse whitespace; preserve case and punctuation",
+        "normalization": "Unicode NFC; clean invisible chars; collapse whitespace; Vietnamese new-style tone normalization; preserve case and punctuation",
         "vocabulary_fit_split": "train",
         "max_length_selection_splits": ["train", "dev"],
         "length_percentile": percentile,

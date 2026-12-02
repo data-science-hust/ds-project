@@ -13,6 +13,8 @@ from typing import Protocol
 import numpy as np
 import pandas as pd
 
+from .tone_norm import normalize_tone
+
 PAD_TOKEN = "<pad>"
 UNK_TOKEN = "<unk>"
 PAD_ID = 0
@@ -96,7 +98,8 @@ def normalize_title(text: str) -> str:
     if not isinstance(text, str):
         raise TypeError(f"title must be a string, got {type(text).__name__}")
     cleaned = INVISIBLE_CHARS_RE.sub("", text)
-    return " ".join(unicodedata.normalize("NFC", cleaned).split())
+    normalized = " ".join(unicodedata.normalize("NFC", cleaned).split())
+    return normalize_tone(normalized)
 
 
 def segment_vietnamese(text: str) -> list[str]:
