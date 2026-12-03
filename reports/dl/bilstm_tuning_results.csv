@@ -1,0 +1,9 @@
+candidate,hidden_size,num_layers,dropout,embedding_dropout,pooling,freeze_embeddings,freeze_epochs,lr,embedding_lr_scale,weight_decay,label_smoothing,use_pos_weight,mean_best_epoch,shared_optimal_threshold,dev_roc_auc_mean,dev_roc_auc_std,dev_loss_mean,dev_macro_f1_at_05_mean,dev_macro_f1_mean,dev_macro_f1_std,dev_accuracy_mean,dev_clickbait_f1_mean,dev_clickbait_precision_mean,dev_clickbait_recall_mean,elapsed_sec
+h256_l1_meanmax_unfreeze2_ls05,256,1,0.5,0.3,mean_max,False,2,0.0005,0.1,0.01,0.05,False,5.5,0.23,0.907814,0.001285,0.440075,0.782849,0.828851,0.000301,0.829032,0.823886,0.791185,0.859784,657.34
+h128_l1_meanmax_unfreeze2_ls05,128,1,0.5,0.3,mean_max,False,2,0.0005,0.1,0.01,0.05,False,4.5,0.21,0.908094,0.001637,0.434417,0.78413,0.824413,0.005414,0.824731,0.823126,0.777415,0.877504,283.93
+h128_l1_meanmax_frozen_ls05,128,1,0.4,0.3,mean_max,True,0,0.001,0.0,0.01,0.05,False,17.5,0.27,0.907456,0.000533,0.417463,0.796969,0.823221,0.004957,0.823656,0.814494,0.797707,0.832049,646.85
+h128_l1_meanmax_unfreeze2_ls10,128,1,0.5,0.3,mean_max,False,2,0.0005,0.1,0.01,0.1,False,4.5,0.22,0.908095,0.001528,0.434369,0.781394,0.823007,0.006593,0.823297,0.823133,0.771845,0.884438,297.91
+h128_l1_meanmaxattn_unfreeze2_ls05,128,1,0.5,0.3,mean_max_attn,False,2,0.0005,0.1,0.01,0.05,False,4.5,0.24,0.908432,0.000868,0.443246,0.774343,0.819265,0.002081,0.820072,0.813521,0.788072,0.846687,368.49
+h128_l2_meanmax_unfreeze2_ls05,128,2,0.5,0.3,mean_max,False,2,0.0005,0.1,0.01,0.05,False,4.5,0.32,0.908963,0.000204,0.441179,0.777692,0.819071,0.015368,0.821147,0.802572,0.824247,0.788136,540.16
+h256_l2_meanmax_frozen_ls05,256,2,0.5,0.3,mean_max,True,0,0.001,0.0,0.01,0.05,False,9.0,0.39,0.901376,0.002004,0.424971,0.798346,0.816352,0.000845,0.81828,0.800063,0.822058,0.784284,7445.8
+h128_l1_meanmax_unfreeze2_posw,128,1,0.5,0.3,mean_max,False,2,0.0005,0.1,0.01,0.05,True,4.5,0.5,0.908135,0.001788,0.399567,0.807141,0.807141,0.013834,0.810394,0.783677,0.834779,0.742681,279.09
