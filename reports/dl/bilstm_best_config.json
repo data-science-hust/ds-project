@@ -1,0 +1,92 @@
+{
+  "selected_candidate": "h256_l1_meanmax_unfreeze2_ls05",
+  "selection_metric": "dev_macro_f1_mean_then_roc_auc",
+  "tuning_seeds": [
+    2026,
+    42
+  ],
+  "best_dev_macro_f1_mean": 0.828851,
+  "best_dev_macro_f1_std": 0.000301,
+  "best_dev_roc_auc_mean": 0.907814,
+  "mean_best_epoch": 5.5,
+  "optimal_threshold": 0.23,
+  "model_config": {
+    "vocab_size": 11483,
+    "embedding_dim": 300,
+    "hidden_size": 256,
+    "num_layers": 1,
+    "dropout": 0.5,
+    "embedding_dropout": 0.3,
+    "pooling": "mean_max",
+    "freeze_embeddings": false,
+    "padding_idx": 0
+  },
+  "hyperparams": {
+    "batch_size": 64,
+    "epochs": 20,
+    "lr": 0.0005,
+    "embedding_lr_scale": 0.1,
+    "weight_decay": 0.01,
+    "embedding_weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "patience": 5,
+    "lr_patience": 2,
+    "freeze_epochs": 2,
+    "label_smoothing": 0.05,
+    "use_pos_weight": false
+  },
+  "dev_metrics_per_tuning_seed": {
+    "2026": {
+      "macro_f1": 0.8290638334678815,
+      "accuracy": 0.8293906810035843,
+      "macro_precision": 0.8288732394366197,
+      "macro_recall": 0.8303649252097474,
+      "non_clickbait_precision": 0.8577464788732394,
+      "non_clickbait_recall": 0.8163538873994638,
+      "non_clickbait_f1": 0.8365384615384616,
+      "clickbait_precision": 0.8,
+      "clickbait_recall": 0.8443759630200308,
+      "clickbait_f1": 0.8215892053973014,
+      "support_non_clickbait": 746,
+      "support_clickbait": 649,
+      "confusion_matrix": [
+        [
+          609,
+          137
+        ],
+        [
+          101,
+          548
+        ]
+      ],
+      "roc_auc": 0.9087232574759271,
+      "pr_auc": 0.8971534358208264
+    },
+    "42": {
+      "macro_f1": 0.8286386122711211,
+      "accuracy": 0.828673835125448,
+      "macro_precision": 0.8306464564108266,
+      "macro_recall": 0.8316981786786848,
+      "non_clickbait_precision": 0.8789237668161435,
+      "non_clickbait_recall": 0.7882037533512064,
+      "non_clickbait_f1": 0.831095406360424,
+      "clickbait_precision": 0.7823691460055097,
+      "clickbait_recall": 0.8751926040061633,
+      "clickbait_f1": 0.8261818181818181,
+      "support_non_clickbait": 746,
+      "support_clickbait": 649,
+      "confusion_matrix": [
+        [
+          588,
+          158
+        ],
+        [
+          81,
+          568
+        ]
+      ],
+      "roc_auc": 0.9069056539861284,
+      "pr_auc": 0.8956027283349102
+    }
+  }
+}
