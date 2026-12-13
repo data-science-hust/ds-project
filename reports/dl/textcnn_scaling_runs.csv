@@ -1,0 +1,16 @@
+correction_level,seed,threshold,dev_macro_f1,test_seen_macro_f1,test_unseen_macro_f1,checkpoint
+0.0,2026,0.31000000000000005,0.8027073732718895,0.7817121331794155,0.7340599293202268,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl0_s2026.pt
+0.0,42,0.22000000000000003,0.8082737768004398,0.7872690288554063,0.7375767727526521,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl0_s42.pt
+0.0,123,0.28,0.8070097843835582,0.7678319481076639,0.7058640594862047,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl0_s123.pt
+0.25,2026,0.24000000000000002,0.8060304871768462,0.7901665857997736,0.7175849834733299,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl25_s2026.pt
+0.25,42,0.21000000000000002,0.8209455854585268,0.7859105903304799,0.728373184544834,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl25_s42.pt
+0.25,123,0.28,0.8163718634306869,0.7790897968382755,0.7144559093931305,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl25_s123.pt
+0.5,2026,0.25,0.8149537591662971,0.8116748726767913,0.7600396118427759,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl50_s2026.pt
+0.5,42,0.2,0.8276053831609387,0.796414563110718,0.7404504688964315,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl50_s42.pt
+0.5,123,0.25,0.8186494818556624,0.7930162327315402,0.7334752021071977,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl50_s123.pt
+0.75,2026,0.22000000000000003,0.8201518614475725,0.8027458075502105,0.7415751987879573,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl75_s2026.pt
+0.75,42,0.26,0.8308053269032563,0.8037957494416228,0.7451407655985508,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl75_s42.pt
+0.75,123,0.31000000000000005,0.8231716868587352,0.8085087474803783,0.7429353379068749,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl75_s123.pt
+1.0,2026,0.23,0.8254156604446998,0.8115610286567061,0.7409756822079097,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl100_s2026.pt
+1.0,42,0.30000000000000004,0.8325532873977719,0.8112561047514156,0.744292162539745,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl100_s42.pt
+1.0,123,0.33000000000000007,0.8302520696439841,0.8101471272741991,0.7462485215848611,D:\1 - Studieren\11 - Data Science\ds-project\models\textcnn\textcnn_lvl100_s123.pt
