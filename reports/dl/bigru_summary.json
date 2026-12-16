@@ -38,7 +38,7 @@
     {
       "seed": 2026,
       "best_epoch": 3,
-      "elapsed_seconds": 171.08,
+      "elapsed_seconds": 224.24,
       "checkpoint": "models\\bigru\\bigru_scratch_full_train_s2026.pt",
       "dev": {
         "macro_f1": 0.7911747094641322,
@@ -124,7 +124,7 @@
     {
       "seed": 42,
       "best_epoch": 5,
-      "elapsed_seconds": 229.08,
+      "elapsed_seconds": 252.5,
       "checkpoint": "models\\bigru\\bigru_scratch_full_train_s42.pt",
       "dev": {
         "macro_f1": 0.790292699253756,
@@ -210,7 +210,7 @@
     {
       "seed": 123,
       "best_epoch": 3,
-      "elapsed_seconds": 184.41,
+      "elapsed_seconds": 201.24,
       "checkpoint": "models\\bigru\\bigru_scratch_full_train_s123.pt",
       "dev": {
         "macro_f1": 0.7788281386209436,
