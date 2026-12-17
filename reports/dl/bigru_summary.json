@@ -1,0 +1,297 @@
+{
+  "model": "BiGRU with embeddings trained from scratch",
+  "embedding_initialization": "random normal(mean=0, std=0.05)",
+  "embedding_trainable": true,
+  "preprocessing_source": "P5 feature/preprocessing_dl",
+  "preprocessor_file": "D:\\Quan\\temp\\ds-project\\data\\processed\\sequence\\preprocessor.json",
+  "vocabulary_size": 11483,
+  "sequence_length": 30,
+  "train_variant": "full_corrected",
+  "seeds": [
+    2026,
+    42,
+    123
+  ],
+  "model_config": {
+    "vocab_size": 11483,
+    "embedding_dim": 300,
+    "hidden_size": 128,
+    "dropout": 0.5,
+    "padding_idx": 0
+  },
+  "training_config": {
+    "epochs": 20,
+    "batch_size": 64,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "threshold": 0.5,
+    "early_stopping_metric": "dev_macro_f1"
+  },
+  "records": {
+    "train": 20000,
+    "dev_gold": 1395,
+    "test_seen": 1000,
+    "test_unseen": 1200
+  },
+  "per_seed": [
+    {
+      "seed": 2026,
+      "best_epoch": 3,
+      "elapsed_seconds": 171.08,
+      "checkpoint": "models\\bigru\\bigru_scratch_full_train_s2026.pt",
+      "dev": {
+        "macro_f1": 0.7911747094641322,
+        "accuracy": 0.796415770609319,
+        "macro_precision": 0.806568144499179,
+        "macro_recall": 0.7892158280216626,
+        "non_clickbait_precision": 0.7655172413793103,
+        "non_clickbait_recall": 0.8927613941018767,
+        "non_clickbait_f1": 0.8242574257425742,
+        "clickbait_precision": 0.8476190476190476,
+        "clickbait_recall": 0.6856702619414484,
+        "clickbait_f1": 0.75809199318569,
+        "confusion_matrix": [
+          [
+            666,
+            80
+          ],
+          [
+            204,
+            445
+          ]
+        ],
+        "support_non_clickbait": 746,
+        "support_clickbait": 649,
+        "roc_auc": 0.8908177976428987,
+        "pr_auc": 0.8785217857866793
+      },
+      "test_seen_gold_records": 998,
+      "test_seen": {
+        "macro_f1": 0.7820903786584761,
+        "accuracy": 0.7905811623246493,
+        "macro_precision": 0.7903327982878545,
+        "macro_recall": 0.7783618963196428,
+        "non_clickbait_precision": 0.7913322632423756,
+        "non_clickbait_recall": 0.8618881118881119,
+        "non_clickbait_f1": 0.8251046025104602,
+        "clickbait_precision": 0.7893333333333333,
+        "clickbait_recall": 0.6948356807511737,
+        "clickbait_f1": 0.7390761548064919,
+        "confusion_matrix": [
+          [
+            493,
+            79
+          ],
+          [
+            130,
+            296
+          ]
+        ],
+        "support_non_clickbait": 572,
+        "support_clickbait": 426,
+        "roc_auc": 0.8832570012147476,
+        "pr_auc": 0.8462519237200801
+      },
+      "test_unseen_gold_records": 1194,
+      "test_unseen": {
+        "macro_f1": 0.7262390200395592,
+        "accuracy": 0.8249581239530989,
+        "macro_precision": 0.7414037707672205,
+        "macro_recall": 0.7148092471626891,
+        "non_clickbait_precision": 0.8737166324435318,
+        "non_clickbait_recall": 0.9082177161152615,
+        "non_clickbait_f1": 0.8906331763474621,
+        "clickbait_precision": 0.6090909090909091,
+        "clickbait_recall": 0.5214007782101168,
+        "clickbait_f1": 0.5618448637316562,
+        "confusion_matrix": [
+          [
+            851,
+            86
+          ],
+          [
+            123,
+            134
+          ]
+        ],
+        "support_non_clickbait": 937,
+        "support_clickbait": 257,
+        "roc_auc": 0.8418622227574551,
+        "pr_auc": 0.6485121455318109
+      }
+    },
+    {
+      "seed": 42,
+      "best_epoch": 5,
+      "elapsed_seconds": 229.08,
+      "checkpoint": "models\\bigru\\bigru_scratch_full_train_s42.pt",
+      "dev": {
+        "macro_f1": 0.790292699253756,
+        "accuracy": 0.7942652329749104,
+        "macro_precision": 0.7998021094021643,
+        "macro_recall": 0.7885073757523433,
+        "non_clickbait_precision": 0.7728894173602854,
+        "non_clickbait_recall": 0.871313672922252,
+        "non_clickbait_f1": 0.8191556395715186,
+        "clickbait_precision": 0.8267148014440433,
+        "clickbait_recall": 0.7057010785824345,
+        "clickbait_f1": 0.7614297589359933,
+        "confusion_matrix": [
+          [
+            650,
+            96
+          ],
+          [
+            191,
+            458
+          ]
+        ],
+        "support_non_clickbait": 746,
+        "support_clickbait": 649,
+        "roc_auc": 0.8767396324310033,
+        "pr_auc": 0.8664742103280171
+      },
+      "test_seen_gold_records": 998,
+      "test_seen": {
+        "macro_f1": 0.7831377661886136,
+        "accuracy": 0.7895791583166333,
+        "macro_precision": 0.7863377926421404,
+        "macro_recall": 0.78108276699826,
+        "non_clickbait_precision": 0.802675585284281,
+        "non_clickbait_recall": 0.8391608391608392,
+        "non_clickbait_f1": 0.8205128205128205,
+        "clickbait_precision": 0.77,
+        "clickbait_recall": 0.7230046948356808,
+        "clickbait_f1": 0.7457627118644068,
+        "confusion_matrix": [
+          [
+            480,
+            92
+          ],
+          [
+            118,
+            308
+          ]
+        ],
+        "support_non_clickbait": 572,
+        "support_clickbait": 426,
+        "roc_auc": 0.8751600512163893,
+        "pr_auc": 0.8298033658691619
+      },
+      "test_unseen_gold_records": 1194,
+      "test_unseen": {
+        "macro_f1": 0.734087123631995,
+        "accuracy": 0.821608040201005,
+        "macro_precision": 0.7357951673238298,
+        "macro_recall": 0.7324414785161684,
+        "non_clickbait_precision": 0.8842887473460722,
+        "non_clickbait_recall": 0.8890074706510138,
+        "non_clickbait_f1": 0.8866418307610431,
+        "clickbait_precision": 0.5873015873015873,
+        "clickbait_recall": 0.5758754863813229,
+        "clickbait_f1": 0.581532416502947,
+        "confusion_matrix": [
+          [
+            833,
+            104
+          ],
+          [
+            109,
+            148
+          ]
+        ],
+        "support_non_clickbait": 937,
+        "support_clickbait": 257,
+        "roc_auc": 0.828316217417123,
+        "pr_auc": 0.6030343668779796
+      }
+    },
+    {
+      "seed": 123,
+      "best_epoch": 3,
+      "elapsed_seconds": 184.41,
+      "checkpoint": "models\\bigru\\bigru_scratch_full_train_s123.pt",
+      "dev": {
+        "macro_f1": 0.7788281386209436,
+        "accuracy": 0.7842293906810036,
+        "macro_precision": 0.7930887595679983,
+        "macro_recall": 0.7771205029804567,
+        "non_clickbait_precision": 0.7566320645905421,
+        "non_clickbait_recall": 0.8793565683646113,
+        "non_clickbait_f1": 0.8133911965282083,
+        "clickbait_precision": 0.8295454545454546,
+        "clickbait_recall": 0.674884437596302,
+        "clickbait_f1": 0.7442650807136788,
+        "confusion_matrix": [
+          [
+            656,
+            90
+          ],
+          [
+            211,
+            438
+          ]
+        ],
+        "support_non_clickbait": 746,
+        "support_clickbait": 649,
+        "roc_auc": 0.8838778570454856,
+        "pr_auc": 0.8765134470177095
+      },
+      "test_seen_gold_records": 998,
+      "test_seen": {
+        "macro_f1": 0.7832608547403098,
+        "accuracy": 0.7925851703406813,
+        "macro_precision": 0.7941548183254344,
+        "macro_recall": 0.7789118158836469,
+        "non_clickbait_precision": 0.7883096366508688,
+        "non_clickbait_recall": 0.8723776223776224,
+        "non_clickbait_f1": 0.8282157676348548,
+        "clickbait_precision": 0.8,
+        "clickbait_recall": 0.6854460093896714,
+        "clickbait_f1": 0.7383059418457648,
+        "confusion_matrix": [
+          [
+            499,
+            73
+          ],
+          [
+            134,
+            292
+          ]
+        ],
+        "support_non_clickbait": 572,
+        "support_clickbait": 426,
+        "roc_auc": 0.8812461013165238,
+        "pr_auc": 0.8450625205295658
+      },
+      "test_unseen_gold_records": 1194,
+      "test_unseen": {
+        "macro_f1": 0.7295182553222099,
+        "accuracy": 0.8232830820770519,
+        "macro_precision": 0.7382077991452991,
+        "macro_recall": 0.7222134554771624,
+        "non_clickbait_precision": 0.878125,
+        "non_clickbait_recall": 0.8996798292422625,
+        "non_clickbait_f1": 0.8887717448603057,
+        "clickbait_precision": 0.5982905982905983,
+        "clickbait_recall": 0.5447470817120622,
+        "clickbait_f1": 0.570264765784114,
+        "confusion_matrix": [
+          [
+            843,
+            94
+          ],
+          [
+            117,
+            140
+          ]
+        ],
+        "support_non_clickbait": 937,
+        "support_clickbait": 257,
+        "roc_auc": 0.832178199319793,
+        "pr_auc": 0.6316561381068418
+      }
+    }
+  ]
+}

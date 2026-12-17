@@ -1,0 +1,123 @@
+{
+  "model": "TextCNN+PhoW2V",
+  "model_config": {
+    "vocab_size": 11483,
+    "embedding_dim": 300,
+    "kernel_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "num_filters": 128,
+    "dropout": 0.5,
+    "padding_idx": 0,
+    "freeze_embeddings": false
+  },
+  "training_config": {
+    "batch_size": 64,
+    "epochs": 20,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "embedding_weight_decay": 0.0001,
+    "patience": 5,
+    "lr_patience": 2,
+    "label_smoothing": 0.05,
+    "freeze_epochs": 0,
+    "embedding_lr_scale": 0.1
+  },
+  "seeds": [
+    2026,
+    42,
+    123
+  ],
+  "records": {
+    "train": 20000,
+    "dev_gold": 1395,
+    "test_seen": 998,
+    "test_unseen": 1194
+  },
+  "runs": [
+    {
+      "seed": 2026,
+      "correction_level": 0.5,
+      "checkpoint": "D:\\1 - Studieren\\11 - Data Science\\ds-project\\models\\textcnn\\textcnn_lvl50_s2026.pt",
+      "dev_macro_f1": 0.8149537591662971,
+      "test_seen_macro_f1": 0.8116748726767913,
+      "test_unseen_macro_f1": 0.7600396118427759,
+      "threshold": 0.25
+    },
+    {
+      "seed": 42,
+      "correction_level": 0.5,
+      "checkpoint": "D:\\1 - Studieren\\11 - Data Science\\ds-project\\models\\textcnn\\textcnn_lvl50_s42.pt",
+      "dev_macro_f1": 0.8276053831609387,
+      "test_seen_macro_f1": 0.796414563110718,
+      "test_unseen_macro_f1": 0.7404504688964315,
+      "threshold": 0.2
+    },
+    {
+      "seed": 123,
+      "correction_level": 0.5,
+      "checkpoint": "D:\\1 - Studieren\\11 - Data Science\\ds-project\\models\\textcnn\\textcnn_lvl50_s123.pt",
+      "dev_macro_f1": 0.8186494818556624,
+      "test_seen_macro_f1": 0.7930162327315402,
+      "test_unseen_macro_f1": 0.7334752021071977,
+      "threshold": 0.25
+    },
+    {
+      "seed": 2026,
+      "correction_level": 0.75,
+      "checkpoint": "D:\\1 - Studieren\\11 - Data Science\\ds-project\\models\\textcnn\\textcnn_lvl75_s2026.pt",
+      "dev_macro_f1": 0.8201518614475725,
+      "test_seen_macro_f1": 0.8027458075502105,
+      "test_unseen_macro_f1": 0.7415751987879573,
+      "threshold": 0.22000000000000003
+    },
+    {
+      "seed": 42,
+      "correction_level": 0.75,
+      "checkpoint": "D:\\1 - Studieren\\11 - Data Science\\ds-project\\models\\textcnn\\textcnn_lvl75_s42.pt",
+      "dev_macro_f1": 0.8308053269032563,
+      "test_seen_macro_f1": 0.8037957494416228,
+      "test_unseen_macro_f1": 0.7451407655985508,
+      "threshold": 0.26
+    },
+    {
+      "seed": 123,
+      "correction_level": 0.75,
+      "checkpoint": "D:\\1 - Studieren\\11 - Data Science\\ds-project\\models\\textcnn\\textcnn_lvl75_s123.pt",
+      "dev_macro_f1": 0.8231716868587352,
+      "test_seen_macro_f1": 0.8085087474803783,
+      "test_unseen_macro_f1": 0.7429353379068749,
+      "threshold": 0.31000000000000005
+    },
+    {
+      "seed": 2026,
+      "correction_level": 1.0,
+      "checkpoint": "D:\\1 - Studieren\\11 - Data Science\\ds-project\\models\\textcnn\\textcnn_lvl100_s2026.pt",
+      "dev_macro_f1": 0.8254156604446998,
+      "test_seen_macro_f1": 0.8115610286567061,
+      "test_unseen_macro_f1": 0.7409756822079097,
+      "threshold": 0.23
+    },
+    {
+      "seed": 42,
+      "correction_level": 1.0,
+      "checkpoint": "D:\\1 - Studieren\\11 - Data Science\\ds-project\\models\\textcnn\\textcnn_lvl100_s42.pt",
+      "dev_macro_f1": 0.8325532873977719,
+      "test_seen_macro_f1": 0.8112561047514156,
+      "test_unseen_macro_f1": 0.744292162539745,
+      "threshold": 0.30000000000000004
+    },
+    {
+      "seed": 123,
+      "correction_level": 1.0,
+      "checkpoint": "D:\\1 - Studieren\\11 - Data Science\\ds-project\\models\\textcnn\\textcnn_lvl100_s123.pt",
+      "dev_macro_f1": 0.8302520696439841,
+      "test_seen_macro_f1": 0.8101471272741991,
+      "test_unseen_macro_f1": 0.7462485215848611,
+      "threshold": 0.33000000000000007
+    }
+  ]
+}

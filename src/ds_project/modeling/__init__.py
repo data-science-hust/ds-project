@@ -2,4 +2,4 @@
 
 from __future__ import annotations
 
-__all__ = ["sequence", "xlmr"]
+__all__ = ["bigru", "bilstm", "phobert", "sequence", "textcnn", "tone_norm", "xlmr"]

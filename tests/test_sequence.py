@@ -11,16 +11,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from ds_project.modeling.sequence import (
-    PAD_ID,
-    UNK_ID,
-    SequencePreprocessor,
-    load_sequence_split,
-    load_word2vec_format,
-    normalize_title,
-    segment_vietnamese_text,
-    select_max_length,
-)
+from ds_project.modeling.sequence import (PAD_ID, UNK_ID, SequencePreprocessor, load_sequence_split, load_word2vec_format, normalize_title, segment_vietnamese_text, select_max_length)
 
 def words(text: str) -> list[str]:
     return normalize_title(text).split()
@@ -34,6 +25,12 @@ class SequencePreprocessorTests(unittest.TestCase):
         dirty = "\u200b\u200b'Cô tiên từ thiện'\ufeff Nguyễn Đỗ Trúc Phương\u00ad..."
         expected = "'Cô tiên từ thiện' Nguyễn Đỗ Trúc Phương..."
         self.assertEqual(normalize_title(dirty), expected)
+
+    def test_normalization_applies_vietnamese_tone_normalization(self):
+        self.assertEqual(
+            normalize_title("Văn hóa hòa bình, khỏe mạnh và THỦY sản!"),
+            "Văn hoá hoà bình, khoẻ mạnh và THUỶ sản!",
+        )
 
     def test_fit_uses_only_supplied_training_text_and_is_deterministic(self):
         first = SequencePreprocessor(5).fit(["zeta alpha", "alpha beta"], segmenter=words)
@@ -117,6 +114,59 @@ class SequencePreprocessorTests(unittest.TestCase):
         self.assertEqual(coverage.pretrained_words, 1)
         self.assertEqual(coverage.oov_words, 1)
         np.testing.assert_array_equal(matrix[processor.token_to_id["Title"]], [1.0, 1.0])
+
+    def test_embedding_matrix_subtoken_fallback_and_longest_span(self):
+        processor = SequencePreprocessor(6).fit(
+            ["exact Vì_sao VÌ_SAO Phó_Chủ_tịch Quyền_Linh Shark_Bình"],
+            segmenter=words,
+        )
+        vectors = {
+            "exact": np.array([1.0, 0.0], dtype=np.float32),
+            "vì": np.array([1.0, 0.0], dtype=np.float32),
+            "sao": np.array([0.0, 1.0], dtype=np.float32),
+            "phó": np.array([0.0, 1.0], dtype=np.float32),
+            "chủ_tịch": np.array([1.0, 0.0], dtype=np.float32),
+            "quyền": np.array([1.0, 0.0], dtype=np.float32),
+            "linh": np.array([0.0, 1.0], dtype=np.float32),
+            "bình": np.array([0.5, 0.5], dtype=np.float32),
+        }
+        matrix, coverage = processor.build_embedding_matrix(
+            vectors,
+            fallback_lowercase=True,
+            fallback_subtokens=True,
+            min_subtoken_coverage=1.0,
+            skip_proper_noun_subtokens=True,
+            renormalize_subtokens=True,
+            init_unk_from_mean=True,
+            seed=3,
+        )
+        # "Vì_sao" and ALL-CAPS "VÌ_SAO" -> renormalized average of [1,0] and [0,1] (norm 1.0)
+        expected_vi_sao = np.array([1.0, 1.0], dtype=np.float32) / np.sqrt(2.0)
+        np.testing.assert_allclose(matrix[processor.token_to_id["Vì_sao"]], expected_vi_sao, rtol=1e-5)
+        np.testing.assert_allclose(matrix[processor.token_to_id["VÌ_SAO"]], expected_vi_sao, rtol=1e-5)
+        # "Phó_Chủ_tịch" -> weighted (1*[0,1] + 2*[1,0]) renormalized to constituent norm 1.0
+        expected_pct = np.array([2.0, 1.0], dtype=np.float32) / np.sqrt(5.0)
+        np.testing.assert_allclose(matrix[processor.token_to_id["Phó_Chủ_tịch"]], expected_pct, rtol=1e-5)
+        # UNK_ID initialized to mean of exact matched vectors ([1.0, 0.0])
+        np.testing.assert_allclose(matrix[UNK_ID], [1.0, 0.0], rtol=1e-5)
+        # "Quyền_Linh" skipped as Title-Case proper noun; "Shark_Bình" fails 100% subtoken coverage
+        self.assertEqual(coverage.exact_pretrained_words, 1)
+        self.assertEqual(coverage.subtoken_recovered_words, 3)
+        self.assertEqual(coverage.pretrained_words, 4)
+        self.assertEqual(coverage.oov_words, 2)
+        self.assertEqual(set(coverage.oov_tokens), {"Quyền_Linh", "Shark_Bình"})
+
+    def test_load_word2vec_format_includes_subtokens_for_compounds(self):
+        content = "4 2\nvì 1.0 0.0\nsao 0.0 1.0\nchủ_tịch 2.0 2.0\nunrelated 9.0 9.0\n"
+        with tempfile.TemporaryDirectory() as directory:
+            txt_path = Path(directory) / "w2v.txt"
+            txt_path.write_text(content, encoding="utf-8")
+            filtered = load_word2vec_format(
+                txt_path,
+                vocabulary=["Vì_sao", "Phó_Chủ_tịch"],
+                include_subtokens=True,
+            )
+            self.assertEqual(set(filtered.keys()), {"vì", "sao", "chủ_tịch"})
 
     def test_embedding_matrix_rejects_wrong_dimensions(self):
         processor = SequencePreprocessor(3).fit(["known"], segmenter=words)
