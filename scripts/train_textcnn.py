@@ -319,25 +319,21 @@ def scaled_train_dataset(
     correction_level: float,
     seed: int,
 ) -> SequenceDataset:
-    df_full = load_train_set(variant="full_corrected")
-    label_map = dict(zip(df_full["record_id"].astype(str), df_full["label"].astype(int)))
     subset = load_subset(correction_level=correction_level, seed=seed)
-    subset_map = dict(zip(subset["record_id"].astype(str), subset["label"].astype(int)))
-
-    for record_id in subset_map:
-        label_map[str(record_id)] = subset_map[str(record_id)]
-
-    labels = np.array(
-        [label_map.get(str(record_id), 0) for record_id in full_train_dataset.record_id],
-        dtype=np.int64,
-    )
+    subset_ids = subset["record_id"].astype(str)
+    subset_map = dict(zip(subset_ids, subset["label"].astype(int)))
+    ids = full_train_dataset.record_id.astype(str)
+    if len(subset_map) != len(subset) or len(set(ids)) != len(ids):
+        raise ValueError("Duplicate record IDs in subset or sequence data")
+    mask = np.fromiter((record_id in subset_map for record_id in ids), dtype=bool, count=len(ids))
+    if int(mask.sum()) != len(subset):
+        raise ValueError("Not all subset records have training sequences")
     return SequenceDataset(
-        record_id=full_train_dataset.record_id.copy(),
-        token_ids=full_train_dataset.token_ids,
-        lengths=full_train_dataset.lengths,
-        labels=labels,
+        record_id=full_train_dataset.record_id[mask].copy(),
+        token_ids=full_train_dataset.token_ids[mask],
+        lengths=full_train_dataset.lengths[mask],
+        labels=np.array([subset_map[record_id] for record_id in ids[mask]], dtype=np.int64),
     )
-
 
 def evaluate_and_write_predictions(
     model: TextCNNClassifier,
@@ -600,7 +596,7 @@ def main() -> None:
     levels = [float(value.strip()) for value in args.levels.split(",") if value.strip()]
 
     print(
-        f"TextCNN: device={device}, train={len(full_train_dataset)}, "
+        f"TextCNN: device={device}, train_source={len(full_train_dataset)}, "
         f"dev={len(dev_dataset)}, vocab={vocab_size}, kernels={kernels}"
     )
 
@@ -618,7 +614,7 @@ def main() -> None:
                 if experiment_name == "full_train"
                 else scaled_train_dataset(full_train_dataset, level, seed)
             )
-            print(f"\nTraining TextCNN: experiment={experiment_name}, seed={seed}")
+            print(f"\nTraining TextCNN: experiment={experiment_name}, seed={seed}, train={len(train_dataset)}")
             model, dev_metrics, state_dict, history = train_one_seed(
                 train_dataset,
                 dev_dataset,
@@ -665,6 +661,7 @@ def main() -> None:
                 {
                     "seed": seed,
                     "correction_level": level,
+                    "train_records": len(train_dataset),
                     "checkpoint": str(checkpoint),
                     "dev_macro_f1": dev_metrics["macro_f1"],
                     "test_seen_macro_f1": seen_metrics.get("macro_f1"),
@@ -684,7 +681,7 @@ def main() -> None:
         "training_config": train_config.to_dict(),
         "seeds": seeds,
         "records": {
-            "train": len(full_train_dataset),
+            "train_source": len(full_train_dataset),
             "dev_gold": len(dev_dataset),
             "test_seen": len(test_seen_dataset),
             "test_unseen": len(test_unseen_dataset),

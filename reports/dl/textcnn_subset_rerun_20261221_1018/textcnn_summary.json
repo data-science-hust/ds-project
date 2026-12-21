@@ -1,0 +1,192 @@
+{
+  "model": "TextCNN+PhoW2V",
+  "model_config": {
+    "vocab_size": 11483,
+    "embedding_dim": 300,
+    "kernel_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "num_filters": 128,
+    "dropout": 0.5,
+    "padding_idx": 0,
+    "freeze_embeddings": false
+  },
+  "training_config": {
+    "batch_size": 64,
+    "epochs": 20,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "embedding_weight_decay": 0.0001,
+    "patience": 5,
+    "lr_patience": 2,
+    "label_smoothing": 0.05,
+    "freeze_epochs": 0,
+    "embedding_lr_scale": 0.1
+  },
+  "seeds": [
+    2026,
+    42,
+    123
+  ],
+  "records": {
+    "train_source": 20000,
+    "dev_gold": 1395,
+    "test_seen": 998,
+    "test_unseen": 1194
+  },
+  "runs": [
+    {
+      "seed": 2026,
+      "correction_level": 0.0,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl0_s2026.pt",
+      "dev_macro_f1": 0.80381487933716,
+      "test_seen_macro_f1": 0.7764709612294802,
+      "test_unseen_macro_f1": 0.6914474472674976,
+      "threshold": 0.37000000000000005
+    },
+    {
+      "seed": 42,
+      "correction_level": 0.0,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl0_s42.pt",
+      "dev_macro_f1": 0.8102885542615533,
+      "test_seen_macro_f1": 0.7580410538225311,
+      "test_unseen_macro_f1": 0.694673130882924,
+      "threshold": 0.35000000000000003
+    },
+    {
+      "seed": 123,
+      "correction_level": 0.0,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl0_s123.pt",
+      "dev_macro_f1": 0.7981929804239546,
+      "test_seen_macro_f1": 0.781395513160219,
+      "test_unseen_macro_f1": 0.6923452121705155,
+      "threshold": 0.23
+    },
+    {
+      "seed": 2026,
+      "correction_level": 0.25,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl25_s2026.pt",
+      "dev_macro_f1": 0.8125581395348838,
+      "test_seen_macro_f1": 0.7965956299058105,
+      "test_unseen_macro_f1": 0.7160010826505254,
+      "threshold": 0.23
+    },
+    {
+      "seed": 42,
+      "correction_level": 0.25,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl25_s42.pt",
+      "dev_macro_f1": 0.8158666518172031,
+      "test_seen_macro_f1": 0.7857545010835004,
+      "test_unseen_macro_f1": 0.6997935775506863,
+      "threshold": 0.38000000000000006
+    },
+    {
+      "seed": 123,
+      "correction_level": 0.25,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl25_s123.pt",
+      "dev_macro_f1": 0.8145933014354068,
+      "test_seen_macro_f1": 0.7991445001905311,
+      "test_unseen_macro_f1": 0.7173653226873917,
+      "threshold": 0.24000000000000002
+    },
+    {
+      "seed": 2026,
+      "correction_level": 0.5,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl50_s2026.pt",
+      "dev_macro_f1": 0.8238505104702287,
+      "test_seen_macro_f1": 0.8012303928259101,
+      "test_unseen_macro_f1": 0.7300610975131256,
+      "threshold": 0.32000000000000006
+    },
+    {
+      "seed": 42,
+      "correction_level": 0.5,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl50_s42.pt",
+      "dev_macro_f1": 0.8259364442959498,
+      "test_seen_macro_f1": 0.8012962848794726,
+      "test_unseen_macro_f1": 0.7253687511040452,
+      "threshold": 0.31000000000000005
+    },
+    {
+      "seed": 123,
+      "correction_level": 0.5,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl50_s123.pt",
+      "dev_macro_f1": 0.8198441593863905,
+      "test_seen_macro_f1": 0.80192397269984,
+      "test_unseen_macro_f1": 0.71977010644589,
+      "threshold": 0.32000000000000006
+    },
+    {
+      "seed": 2026,
+      "correction_level": 0.75,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl75_s2026.pt",
+      "dev_macro_f1": 0.823223425561902,
+      "test_seen_macro_f1": 0.8155351867282782,
+      "test_unseen_macro_f1": 0.7334462509862971,
+      "threshold": 0.2
+    },
+    {
+      "seed": 42,
+      "correction_level": 0.75,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl75_s42.pt",
+      "dev_macro_f1": 0.8254313265599127,
+      "test_seen_macro_f1": 0.8242376427113502,
+      "test_unseen_macro_f1": 0.7349892884025244,
+      "threshold": 0.31000000000000005
+    },
+    {
+      "seed": 123,
+      "correction_level": 0.75,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl75_s123.pt",
+      "dev_macro_f1": 0.82185889593297,
+      "test_seen_macro_f1": 0.8089740490006447,
+      "test_unseen_macro_f1": 0.7359791739162992,
+      "threshold": 0.29000000000000004
+    },
+    {
+      "seed": 2026,
+      "correction_level": 1.0,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl100_s2026.pt",
+      "dev_macro_f1": 0.8147675644714061,
+      "test_seen_macro_f1": 0.8327454066095772,
+      "test_unseen_macro_f1": 0.7442240558552841,
+      "threshold": 0.4700000000000001
+    },
+    {
+      "seed": 42,
+      "correction_level": 1.0,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl100_s42.pt",
+      "dev_macro_f1": 0.8221655989153374,
+      "test_seen_macro_f1": 0.829112878794787,
+      "test_unseen_macro_f1": 0.7443124458267476,
+      "threshold": 0.35000000000000003
+    },
+    {
+      "seed": 123,
+      "correction_level": 1.0,
+      "train_records": 6400,
+      "checkpoint": "models\\textcnn_subset_rerun_20261221_1018\\textcnn_lvl100_s123.pt",
+      "dev_macro_f1": 0.8209781322786978,
+      "test_seen_macro_f1": 0.8228272225668485,
+      "test_unseen_macro_f1": 0.7515558498061099,
+      "threshold": 0.42000000000000004
+    }
+  ]
+}
