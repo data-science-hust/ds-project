@@ -21,7 +21,7 @@ Clickbait headline detection for Vietnamese online news.
 | 4 | Label versions | Full train set after correction (human gold on the subset, LLM labels elsewhere) and nested correction levels 0–100% on the subset |
 | 5 | EDA | Distributions by split / source / category / label, LLM–human disagreement |
 | 6 | Preprocessing | TF-IDF for ML models, word segmentation + PhoW2V for RNN/CNN, model tokenizers for PhoBERT / XLM-R |
-| 7 | Model training | 9 models (LR, Linear SVM, RF, XGBoost, PhoBERT-large, XLM-R-large, BiLSTM, BiGRU, TextCNN); correction-scaling ablation with LR and PhoBERT |
+| 7 | Model training | 9 models (LR, Linear SVM, RF, XGBoost, PhoBERT-large, XLM-R-large, BiLSTM, BiGRU, TextCNN); correction-scaling ablations |
 | 8 | EVAL2 | Macro-F1 on test seen and test unseen, paired bootstrap, error analysis |
 | 9 | Report | |
 
@@ -29,8 +29,11 @@ Timeline: **Phase 1** full data crawl → **Phase 2** annotation (dev first, the
 train subset + tests) and preprocessing → **Phase 3** label versions and
 training → **Phase 4** EVAL2 → **Phase 5** report.
 
-This repository currently implements **stage 1** (complete); its outputs are
-the input for stages 2–3.
+## Documentation and experiment artifacts
+
+The [stage 1 pipeline](docs/pipeline.md) and [data contract](docs/data_contract.md) cover crawling and split outputs. The [data loader](docs/data_loader.md) describes corrected label versions and train, subset, dev and test splits. [Sequence preprocessing](docs/sequence_preprocessing.md) covers the shared deep-learning inputs.
+
+Evaluation, correction, EDA and model reports are under [reports/](reports/), organized in `eval1/`, `correction/`, `eda/`, `ml/`, `dl/` and `xlmr/`. Check each experiment's configuration, split and preprocessing before comparing results.
 
 ## Stage 1 results
 
@@ -109,8 +112,8 @@ ds-project/
 │   └── run_scaling_experiments.py       # EVAL2 correction scaling across seeds, save models & preds
 ├── tests/                               # unittest: crawling, clean, split, correction, eda, features
 ├── docs/
-│   ├── pipeline.md                      # how to run each step, rules in detail
-│   └── data_contract.md                 # schema of every output file
+│   ├── pipeline.md                      # stage 1 workflow and rules
+│   └── data_contract.md                 # stage 1 output schemas
 ├── data/
 │   ├── raw/articles_raw.jsonl           # 30,000 crawled articles, 9 plan fields
 │   ├── interim/
@@ -130,7 +133,7 @@ ds-project/
 │   │   ├── reserve_list.csv             # 5,834 replacement records, ranked
 │   │   ├── correction_manifest.csv      # audit trail of corrected records per level and seed
 │   │   ├── subset_label_versions.csv    # fast label lookup per seed and correction level
-│   │   └── model_manifest.csv           # registry of 64 trained models with params & split metrics
+│   │   └── model_manifest.csv           # registry of trained models with params & split metrics
 │   └── annotations/
 │       ├── blind/                       # blind tables for human annotators
 │       │   ├── blind_dev.csv            # 1,400 rows: annotation_id, title, category
@@ -141,7 +144,7 @@ ds-project/
 │       │   ├── test_gold_seen.csv       # 998 adjudicated records on test seen
 │       │   └── test_gold_unseen.csv     # 1,194 adjudicated records on test unseen
 │       └── llm/                         # LLM annotations (raw and prompt variants)
-├── predictions/                         # 128 EVAL2 prediction CSVs on test_seen and test_unseen
+├── predictions/                         # EVAL2 prediction CSVs on test_seen and test_unseen
 └── reports/
     ├── crawl_stats.csv                  # crawl counts per outlet
     ├── data_report.md                   # raw → valid → after dedup → with sapo
@@ -174,7 +177,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-## Running the pipeline
+## Running the stage 1 pipeline
 
 | Step | Command | Main output |
 | --- | --- | --- |
@@ -205,7 +208,7 @@ re-running steps 1–2. Full guide: [docs/pipeline.md](docs/pipeline.md).
 
 ## Inputs for the next stages
 
-**`data/processed/dataset.csv` is the one file to use.** It holds the 23,600
+**`data/processed/dataset.csv` is the stage 1 split dataset.** It holds the 23,600
 split records, one row each, with columns `record_id, annotation_id, split,
 is_human_subset, source, outlet_group, category, title, sapo, published_at,
 url, dup_group`. `annotation_id` is filled for the 10,000 human-annotation
@@ -232,7 +235,7 @@ is built by the annotation lead.
 
 ### LLM annotation (stage 3)
 
-Take everything from `data/processed/dataset.csv`; no other file is needed.
+Use `data/processed/dataset.csv` for the headlines and context used in LLM annotation. Evaluation artifacts are under `reports/eval1/`.
 
 ```python
 import pandas as pd
