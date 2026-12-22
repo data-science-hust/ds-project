@@ -1,0 +1,334 @@
+﻿record_id,split,source,category,title,gold,error,seed_agreement
+347d136f37fb033c729dda75b01a2dc8815d07dd50f81fdae7a768e64aafa04a,test_seen,kenh14,Giải trí - Văn hóa,Ngô Thanh Vân lo lắng vì con mắc bệnh mạn tính,1,FN,1.0
+916f70b0084c681f415ed484170d609daec94a9b9c4ba6e411468b905484abb4,test_seen,cafef,Thời sự - Xã hội,"2 số điện thoại không nên nghe  máy, không kết bạn Zalo",0,FP,1.0
+3bf73160dbbec76559727346fd81c74c0e4d9a439f1b5c24e8324a7cbeb4b519,test_seen,eva,Thời sự - Xã hội,"Vì sao xả mạnh quỹ bình ổn giữa đêm, giá xăng dầu vẫn neo ở ngưỡng cao?",1,FN,1.0
+b91e4de6c0b5a0f32363b545b7d3a84ccdc86bed98c0f397999a8477d4a99aa2,test_seen,cafef,Thế giới,Người sáng lập 99 tuổi của tập đoàn tỷ đô tin luật sư riêng hơn chính con gái mình - và cái giá của việc lòng tin bị thách thức,0,FP,1.0
+8f7d5578803780aa73964bf1cb36b67918bae0c98a5afa82dc8471b5859de7ad,test_seen,afamily,Đời sống - Gia đình,"Cha mẹ độc hại chưa chắc đã tạo ra những đứa trẻ hư hỏng, nhưng sẽ tạo ra những đứa trẻ thiệt thòi",1,FN,0.6666666666666667
+0fd0c53fe0572f7cce82b6735a92567697e69526caadb318c9bde0c892d951d1,test_seen,2sao,Công nghệ - Khoa học,"Hô biến Mercedes S-Class 10 năm tuổi thành Maybach mới, chủ xe tiết kiệm tiền tỷ",0,FP,1.0
+c16ac2e8a5707d1358972ea15f0f5276fabfd943cd2e1291a23eed95b96deacd,test_seen,dantri,Thời sự - Xã hội,Gần 100 tấn cá lóc miền Tây ồ ạt về TPHCM trước ngày vía Thần Tài,1,FN,1.0
+f665ad95f487b2f768de626e818c3de0db14b0a6fd21832349890d268b0e6a05,test_seen,tuoitre,Thế giới,Nga gọi Ukraine là 'nhà nước khủng bố' sau cảnh báo của Tổng thống Zelensky,1,FN,1.0
+29965ae5e4af15aee43f13e92037dac9e42c81f528039e47109484cd4597b604,test_seen,thanhnien,Giải trí - Văn hóa,Johnny Depp trở lại Hollywood với phim kinh dị,1,FN,1.0
+b8c017fe2296e9e1c6a1a2b73a6dced37aaabdd0a56b6769ba47c4c21128bc71,test_seen,eva,Giải trí - Văn hóa,"Hồng Đào làm chỗ dựa cho con trai Hồng Vân khi sang Mỹ du học, bay ngay về Việt Nam chỉ sau 1 cuộc gọi của bạn",0,FP,1.0
+7139e587898cf5759a8cf42c977b27921d26a47e1fd35bf341007e3e5d4acb4f,test_seen,tuoitre,Thời sự - Xã hội,Bị phạt vì đăng tin ‘con rể ngủ với mẹ vợ' nhằm tăng tương tác để bán hàng online,1,FN,1.0
+f08170b1065df03d91521dc6bfea0ceeee616e97a073aa0be56ce096f6f67d36,test_seen,thanhnien,Thời sự - Xã hội,Chuyển động 12h: Trình Quốc hội lập 2 thành phố từ tháng 9 | Xuất nhập khẩu vượt 659 tỉ USD,0,FP,0.6666666666666666
+e3354545871ac2854d8683cea6905fb3dc04c9d1e30a19dd657e82ab61cbc361,test_seen,thanhnien,Sức khỏe,Đứng lâu khi làm việc nhà có gây giãn tĩnh mạch chân?,1,FN,1.0
+ac8dd32d5c07fc5dff2bdc092cb80f05705083172e09102ebe8ef0656f43ecee,test_seen,kenh14,Giải trí - Văn hóa,Á hậu Việt lọt top 100 gương mặt đẹp nhất thế giới nhận thư mời casting từ Victoria's Secret,1,FN,0.6666666666666667
+cceceb1221e4269660271f6c473c6464a13e6202ac6e8a1bb602601f9ebebaaa,test_seen,dantri,Thế giới,Mỹ cảnh báo “ra quyết định mới” với Iran,1,FN,1.0
+83b89aca449452fc1406b5dea69d346ad49eef8e8cd63fc74c35a9e367d64518,test_seen,kenh14,Công nghệ - Khoa học,"Công an cảnh báo loại ảnh tuyệt đối không nên gửi qua Zalo, Messenger",0,FP,1.0
+407e848452ee818f0a503482f79bcf091db4efbed49ecf8c09b29caad5ca1b01,test_seen,thanhnien,Sức khỏe,"Gia tăng trẻ nhỏ nhiễm cúm A, nhận biết dấu hiệu cần đưa đi khám ngay",1,FN,0.6666666666666667
+de57b641eae9c66e83e64b4fb5b24a7ce8aa4fec49b2d570f5b2d5ab71a707e6,test_seen,cafef,Thời sự - Xã hội,Vạch trần kịch bản lừa đảo gửi tiết kiệm lãi suất cao trên mạng xã hội,0,FP,1.0
+6059bbbe0f2dc538c5fc1fa3833c730c77583091fefd347ec4c1c1b29a5078b4,test_seen,dantri,Thời sự - Xã hội,Chồng ôm con thơ khóc ngất bên thi thể vợ bầu sắp sinh,0,FP,0.6666666666666666
+e7124723a17ab99f1ce38fb41ae84fc036ce02e285d80d6151d82a5a56166501,test_seen,dantri,Thể thao,Cựu HLV CLB Nam Định bất ngờ bị sa thải ngay trước World Cup 2026,1,FN,0.6666666666666667
+6c46cef12ce99fef0c5166ef9a72153e4e7adb8885d2f2f118cc9ede272d5c64,test_seen,dantri,Pháp luật,Mượn xe máy người quen đi cầm rồi bỏ trốn,1,FN,1.0
+97c1cd5ad4bec14f78d0eededc5a5303e14d6bb47320a8a2bd046b077936112e,test_seen,cafef,Đời sống - Gia đình,"Xu hướng tự học thời công nghệ số: Khi ""học thêm"" không còn là lựa chọn duy nhất",1,FN,1.0
+3758eae72fcd1ef6190e7652d99cd0475b2816aa411ac6a9f8146bffa4a3777b,test_seen,kenh14,Thời sự - Xã hội,"Phát hiện chứng cứ quan trọng vụ cướp ngân hàng ở Gia Lai, công an phát thông báo khẩn",0,FP,0.6666666666666666
+775f03dcc3a074d1be6c56658bb07780326ce8015329cf14a501e387bfd973c4,test_seen,eva,Thời sự - Xã hội,Giá vàng hôm nay 22/6: Tiếp tục đi xuống,1,FN,1.0
+85bb951d85f654be54377637fb790fce62c67b50706358e4af2f896d422f3d73,test_seen,afamily,Đời sống - Gia đình,"Hotmom Lucie Nguyễn chia sẻ giữa ồn ào của Diệp Lâm Anh - Vũ Thúy Quỳnh: Đến cuối cùng, chúng ta lên tiếng để BẢO VỆ CON TRẺ",0,FP,1.0
+30c2f18ee42d6214fec2e0d3630d92192806a5bc56e1d666fc0b1fdc8373efaa,test_seen,2sao,Làm đẹp - Thời trang,"Hoa hậu Việt được tạp chí Mỹ đề cử gương mặt đẹp nhất thế giới 2026: 18 tuổi đã nổi tiếng, từng đại diện Việt Nam đi thi quốc tế",1,FN,0.6666666666666667
+c16bd7a3b0b97dca9368e1e31c1ed9d612193fb08cc5f333a169b0c87f3edcc9,test_seen,thanhnien,Thế giới,Máy bay rớt bánh lúc cất cánh,1,FN,1.0
+dfabc2bb5768b574401b56107489f6e14bacf4be5af1c8016b0ed1f913ba1633,test_seen,afamily,Làm đẹp - Thời trang,"Bài tập 3 phút mỗi ngày cho phụ nữ 40+: Giáo sư Nhật từng giảm 10 kg, vòng eo nhỏ hơn 5 cm",0,FP,1.0
+f54278d1808c417882fedca96766b33e6b8178e7ddcef64aa54e87eefe32c5a0,test_seen,tuoitre,Thể thao,Thái Lan tranh cãi vì phong cách huấn luyện của HLV Park Hang Seo,1,FN,1.0
+99074ce38e552d386ef1da14c27c956dd031fef5e6876f8d1528a3cc7974f939,test_seen,dantri,Công nghệ - Khoa học,Nhà tuyển dụng ngao ngán vì ứng viên dùng AI làm bài đánh giá,0,FP,0.6666666666666666
+35726be33e94ba864092c5c6a075458f37057f272814b2afc4a61300adc8b664,test_seen,afamily,Làm đẹp - Thời trang,"Túi Goyard 60 triệu tróc sơn nham nhở như hàng chợ, người dùng khuyên nhau né gấp: ""Cứu được ai thì cứu!""",0,FP,1.0
+03191948f3e30834be70de3ce87bad29a0213ff084f3ef512e6f9c70303bdc7d,test_seen,kenh14,Thế giới,"Khoan tổng cộng 1.057 m vào lòng địa chất, phát hiện quặng vàng khủng dài tới 36 m",0,FP,1.0
+2afd435dc96cf8400ecc34ee55e19b776b74f29719f79490a4e2e8a7182431c8,test_seen,2sao,Giải trí - Văn hóa,Xa Thi Mạn cứu sống đài TVB,1,FN,0.6666666666666667
+0b8588b84be91c7289408f7a6d7d4d08d085cb42a9dd08a4328cb6ebbb9fc99f,test_seen,tuoitre,Thời sự - Xã hội,"Thủ tục cấp giấy chứng nhận nhà, đất bị mất hoặc hư hỏng ra sao?",1,FN,1.0
+ac2bd502adbab110a718ecaf4001b3abbca1d8acbdd6c8a2baca583616934282,test_seen,cafef,Bất động sản,"Sau khi loạt ông lớn Vingroup, T&T, Sun Group… đổ bộ, tỉnh sát vách Hà Nội sắp đón thêm khu đô thị gần 40.000 tỷ đồng",0,FP,0.6666666666666666
+2d7bee2a41690ff237aae3b7d8ae921db5954f186d197540f113c8fe865304b8,test_seen,cafef,Kinh tế - Tài chính,"Cơ quan Thuế có thông báo quan trọng, hộ kinh doanh cả nước thuộc trường hợp sau phải hoàn thành chậm nhất vào 31/7",0,FP,1.0
+b7704490d21f2329fea27e80d0d319935aa86d3dde8525f1dfbc2c8dc3dfd2db,test_seen,afamily,Giáo dục,Hà Nội công bố môn thi thứ ba vào lớp 10 THPT năm học 2026-2027,1,FN,1.0
+03efc886d23e1ec8205cfdad1ea53610af01f83272260e8001e39b5a644ced0b,test_seen,afamily,Giải trí - Văn hóa,Con trai Hòa Minzy giới thiệu về nghề nghiệp của bố mẹ hút hơn nửa triệu lượt xem,1,FN,0.6666666666666667
+0a5b204ef85ec92c629d58cb7a606ae076be5f73dc28ef62b7a6bf52804fc550,test_seen,cafef,Kinh tế - Tài chính,Công ty của nữ Chủ tịch sinh năm 1999 được dự báo lãi hơn 1.100 tỷ đồng năm 2026,1,FN,0.6666666666666667
+f4041f8952d217f54b58f2a6b6ec480a8487160d34c31ae3f31cd86977e567c5,test_seen,dantri,Pháp luật,Vì sao bà chủ Mỹ Châu Pharmacy được giảm 13 năm tù?,1,FN,0.6666666666666667
+deb4c77c8d031b4269903535516d76cd9ae15ca6adee1df5feb73e7ad7d00d23,test_seen,2sao,Thời sự - Xã hội,Hà Nội: Bé trai 14 tuổi tử vong trong vụ án mạng đau lòng,1,FN,1.0
+4be4e2eb640230633a9b0e7bda9926a064c779e3391848deeebdea09781f8d1b,test_seen,thanhnien,Thời sự - Xã hội,"Luật cho khám bệnh tại nhà, vì sao bảo hiểm y tế chưa thể chi trả?",1,FN,0.6666666666666667
+4092fe3e3972a7daa9877713de7e77c124aa121070ec315ed40f37b3030294f6,test_seen,kenh14,Đời sống - Gia đình,Nền kinh tế chữa lành: Khi nỗi đau được đóng gói thành một loại phong cách sống,1,FN,0.6666666666666667
+b3b376aba5a744b51fefccc83c67b9b14fe874d3ab232cde4b78f0ccabc32983,test_seen,kenh14,Thời sự - Xã hội,"Ông Đặng Phan Trường bị khởi tố, doanh nghiệp phát thông báo mới",0,FP,0.6666666666666666
+e215b159c118a4a58236e0bb8b605e1727f0e69abcc09705ee840a845d81b238,test_seen,2sao,Làm đẹp - Thời trang,Nhan sắc tân Hoa hậu Siêu quốc gia Mỹ,1,FN,0.6666666666666667
+6bb4d51810bb589eb7f0e7e6fd71364b4c161501f943b0047818300842f506fd,test_seen,eva,Thời sự - Xã hội,"Hà Nội tiếp tục giảm nhiệt trong ngày mai, mưa to lại có thể xảy ra lúc nào?",1,FN,0.6666666666666667
+2359f874d2c4a4728ae495d306ac2bbaea849f023d2fe8ec898f540147f56239,test_seen,cafef,Kinh tế - Tài chính,Tăng trưởng kinh tế TP Hồ Chí Minh cao nhất 5 năm,1,FN,1.0
+99a603982a800ec65287cdf4cef4922f387038669fd615a2c5998830ccfff345,test_seen,kenh14,Sức khỏe,"Mặc quần bó cả ngày lẫn đêm, người đàn ông 36 tuổi phải đi khám gấp",1,FN,0.6666666666666667
+2946705ebe2a11551f2b97faa09fec11badf891c7ff800d8b2db747639821d5e,test_seen,afamily,Đời sống - Gia đình,Lời khuyên cho 12 chòm sao trong tuần mới (5/10–11/10),1,FN,1.0
+7fd8117eb1bbc8a06e0736b17dfffcb40d8c538e3a1de622597fb2237a8b7350,test_seen,kenh14,Thể thao,"Cả nhà Beckham thống thiết gọi tên Brooklyn bày tỏ tình yêu nhưng cậu cả vẫn chỉ say mê bên vợ, tuyệt đối ""silent treament"" với gia đình ruột thịt",0,FP,1.0
+abd997173cc0a9b4a6aaab4b90ecb26a102c1d87c36f06d5d8959e22bdfb251c,test_seen,eva,Giải trí - Văn hóa,MC Ngọc Anh VTV run rẩy với lá thư của chàng trai 17 tuổi bị bạo hành trước khi qua đời,0,FP,1.0
+a576693a869861b6140ec53346a3f8f3a80928e73ebb563fd073afe9910731b1,test_seen,kenh14,Kinh tế - Tài chính,"Cận Tết Nguyên đán, người dùng tài khoản ngân hàng cần cảnh giác trước khi thực hiện những giao dịch sau",1,FN,0.6666666666666667
+5098e43e6a07276ea0e19100f9fb758b9eb0973e52c80cb52e1a3c86dcafd471,test_seen,eva,Thời sự - Xã hội,"Tin mới nhất về thời tiết dịp Tết Nguyên đán 2026, miền Bắc có rét đậm, rét hại?",1,FN,0.6666666666666667
+05dc87d851764a58a615c6f1fe640c37c2d11de2ab8fda8217bc8debbf093e8d,test_seen,kenh14,Thời sự - Xã hội,Tất cả người dân mua bán bất động sản chú ý mức phạt đến 1 tỷ đồng vừa áp dụng,0,FP,1.0
+2ae193cb871badeff3ef1080a9365c801349768ec6ebd56046f99243cf866a9a,test_seen,eva,Đời sống - Gia đình,"Vợ đẻ liên tiếp 5 con, bé nào cũng xinh như hoa, chồng giục đẻ thêm vì không muốn lãng phí “giống tốt”",0,FP,1.0
+9caff90ef1f902dad44d49cd78df203a6027253e69e2fdd4a402b3c50a8b13e7,test_seen,thanhnien,Sức khỏe,Tiêu chảy ở người lớn: Khi nào cần lo lắng?,1,FN,0.6666666666666667
+d5c6f1a0320228d884adf64c1f8387bd19d614fbfec8514a298b0d54de58debd,test_seen,tuoitre,Giải trí - Văn hóa,Ký ức thời 'sổ gạo',0,FP,0.6666666666666666
+dfbfc7c5a2320fb039aad7179c90070b533f4aa98e6600198d7d3e24fb76b77a,test_seen,afamily,Giải trí - Văn hóa,Người chiến thắng áp đảo trong cuộc đua phim Việt mùa Tết 2026,0,FP,0.6666666666666666
+21b2f5171ecc40dfd802506936b3cf8ec01bee636b5409351d8b50e8c07340e6,test_seen,kenh14,Thể thao,"Dàn siêu sao PPA Mỹ cũng ""phải lòng"" khán giả Việt, thi đấu thăng hoa hơn hẳn trong tiếng reo hò ở Mỹ Đình",0,FP,0.6666666666666666
+547c149b774c29a7fea986e749b2801c8b2cb225722d0760b713e1632de58fac,test_seen,afamily,Thời sự - Xã hội,Xe chở 11 người gặp nạn khi đi thăm nhà trai: Thắt lòng 3 đám tang cùng một xóm,0,FP,0.6666666666666666
+77b2db5a82b7c54ac6814d29ee03bb3d33706d1293630e6febb1b0e2fb664e1e,test_seen,kenh14,Giáo dục,Bên trong ngôi trường vừa chính thức trở thành trường đại học có quỹ đất lớn nhất Việt Nam,0,FP,0.6666666666666666
+46ed16d3adc571487549f863caaed5e7d120b026a386f73d33c9aa1451ec198a,test_seen,dantri,Công nghệ - Khoa học,Mã độc âm thầm chụp ảnh nhạy cảm từ webcam máy tính để tống tiền người dùng,0,FP,1.0
+8f67ef586bf8323a31e67f7dddd6224a034d0f1bfc2c0ae1effdfd348388864d,test_seen,tuoitre,Thế giới,Chiếc tàu container đầu tiên của một quốc gia Tây Âu rời khỏi eo biển Hormuz an toàn,1,FN,1.0
+e809929f9f4370614adc06c9837f0c5969248c2ce81f9543d0ddeb6314cbdde3,test_seen,afamily,Giải trí - Văn hóa,Không thể chịu nổi cảnh nóng phản cảm nhất phim Hàn,0,FP,1.0
+3940a28fea9c31a85ab1e6950b2bbd756c06ee070f5443075eb9a8015ff6c7b3,test_seen,thanhnien,Thể thao,Nhận định Việt Nam - Campuchia 20 giờ ngày 7.8: Cơ hội nào cho các cầu thủ dự bị?,1,FN,0.6666666666666667
+57f840093870f6daf6453cec173b4ba131e5fc45cdb09f106be8ada54e7e34a6,test_seen,2sao,Làm đẹp - Thời trang,"Á hậu Huyền My bị chê bán giày hiệu bẩn, mòn đế: 'Không ngờ việc thanh lý đồ cũng có bài học'",0,FP,1.0
+21955854d30bfaaacabdf2b10f05fc9b2314b84acc97a4fd2953044666017e33,test_seen,kenh14,Giải trí - Văn hóa,"Phạm Băng Băng đi bán mặt nạ ở siêu thị: Nhan sắc thật khiến đám đông tròn mắt, đứng hình kinh ngạc",0,FP,1.0
+3aaadfe209e0047404bbe7e00d33dbf0420c8dd663c932da0061ecc6ec364505,test_seen,tuoitre,Thế giới,NÓNG: Công dân Mỹ ở nhiều nước khu vực Trung Đông được khuyến cáo sẵn sàng rời đi,0,FP,0.6666666666666666
+4d0723f55dbaefffd3df66db835bc76a37b90eb5c874f0c0da7230d91a88ac62,test_seen,cafef,Bất động sản,Khu đất gần 860ha được Sun Group đề xuất nghiên cứu khu đô thị nghỉ dưỡng sinh thái tại Nghệ An có diễn biến mới,0,FP,0.6666666666666666
+8418c20041bfb12621f9a5390c173afad12b24dd6de9989179b614e977ed23de,test_seen,2sao,Đời sống - Gia đình,CĐV Việt Nam có hành động đặc biệt để chế nhạo tuyển Malaysia,0,FP,1.0
+b4955c8101762f9355ebdc5f9a9687e5ac21df37d183c3e4f741aa945b6e117e,test_seen,kenh14,Du lịch - Ẩm thực,"Đi du lịch Trung Quốc ""điệu nghệ"" như Khoai Lang Thang: Quét app Việt mua đồ khắp nơi, tỷ giá cực hời không tốn 1 đồng phí",0,FP,1.0
+26633e641b017d5ce9aa4d3bca276978f9cc31d9b8ada4b19c2872e64751fc50,test_seen,afamily,Làm đẹp - Thời trang,7 mẫu váy local brand cho chị em công sở cao dưới 1m60,1,FN,0.6666666666666667
+bc61d1fe62cd22974b2b6f0862e2b676e4595640fd028cd8c96f414f734320af,test_seen,afamily,Giải trí - Văn hóa,Tuổi 20 của Song Hye Kyo chưa phải là xinh đẹp nhất nhưng cuốn không thể tả,0,FP,1.0
+29088fbf8e91d39ddbbc19900bb2d49fdc871bda0e9dbf0faf63754c5218ec73,test_seen,eva,Giải trí - Văn hóa,"Con gái Võ Hạ Trâm diễn văn nghệ được trang điểm lung linh, là ""bản sao"" của bố Ấn Độ nay ""nhả nét"" giống mẹ",0,FP,1.0
+c5537aae6a01d202d20b4c51c61771626a8f2652d532dbb8eecf34679d9fe438,test_seen,2sao,Làm đẹp - Thời trang,Bà xã Duy Mạnh gây chú ý khi đeo dây chuyền 300 triệu đồng đi cổ vũ chồng,0,FP,1.0
+45bded79b392675cfa241f20c10fb6ca556cbf507714314c2ee9cc3319a50c24,test_seen,eva,Du lịch - Ẩm thực,Hôm nay nấu gì: Cơm tối ngon đến miếng cuối cùng,1,FN,1.0
+5b487ee786ae9bfb41947813573d6abb98129828081b4672a24b9bf460c91aa7,test_seen,2sao,Làm đẹp - Thời trang,Bí quyết mặc sành điệu cho phụ nữ ở tuổi U50,0,FP,0.6666666666666666
+d958085bc7e331929ee794436865bb1bebe1cf105996d8df4dd804e6ea54adae,test_seen,kenh14,Thể thao,Hai “khứa” này hài: Bellingham và Haaland đối đầu căng thẳng nhưng vẫn “skinship” cả trận ở World Cup,0,FP,1.0
+e62a87c525babc7d158ec5c23ef9f30a3fd0fffb3ba36e26bb872c1efdc0f91d,test_seen,2sao,Đời sống - Gia đình,Nóng: Neymar chia tay đội tuyển Brazil,0,FP,1.0
+953669b29b88688c4dd710b9994371e469a09b244f6d84938bde9ef7f859b6f6,test_seen,dantri,Thời sự - Xã hội,"Cô gái thành thợ may nổi tiếng nhờ clip ""may đầm cho mẹ"" hút 30 triệu views",0,FP,0.6666666666666666
+27fee3571eeb33e0c4be9fdf658badc335aed8bd30c1728f3651c3c2d4a43223,test_seen,eva,Đời sống - Gia đình,Đứa trẻ thức khuya và trẻ ngủ sớm sau 1 năm khác biệt rõ rệt,0,FP,1.0
+3a35b3e8a45781ea22b86647b35a0f4242d81f8e3ce0a3075eb45d6cbf4475ce,test_seen,cafef,Kinh tế - Tài chính,"Né ""đụng hàng"" với Vinamilk, công ty sữa đầu tiên của Việt Nam tái sinh",0,FP,0.6666666666666666
+d6ac523185c5a2a8d43e027dee36c8a074372e86c2013937fe760394d66774da,test_seen,dantri,Thể thao,HLV Indonesia thẳng thắn chỉ ra vấn đề khi đội nhà mất chức vô địch đau đớn,0,FP,0.6666666666666666
+0db924a5e41bf2eaf1621a13df243d24530101faefa04bbea56c4547c8ffe786,test_seen,afamily,Giáo dục,"Phát hiện ""lỗ hổng"" của sàn thương mại điện tử, nam sinh lên kế hoạch lừa đảo hơn 16 tỷ: Câu nói tại Toà án khiến người lớn sốc nặng!",0,FP,1.0
+cb855b00c0d1dd872246f7d7a14cbc94084e765212bc07bcbb8e19dae0d07285,test_seen,cafef,Đời sống - Gia đình,Cục CSGT thông báo nóng về ứng dụng tất cả các tài xế phải có,0,FP,1.0
+5431c53144405e47d9460d7e60cec05afb5f9adcaad4a1fcb0d8ec92530d77cb,test_seen,2sao,Giải trí - Văn hóa,"Nam NSƯT sống trong căn nhà 4 tầng diện tích 29m2, 65 tuổi vẫn đi xe Cub cũ",1,FN,0.6666666666666667
+3f24c3f619bec15235e8c239e035e3fd0c7460675e40584406cd71a4d8dda149,test_seen,afamily,Thời sự - Xã hội,"Các hãng hàng không tăng giá vé, phụ thu nhiên liệu như thế nào?",1,FN,0.6666666666666667
+f4fad067346a4d082394b9f29a7ba82304b799dc6bdd4b61a51871d5b525f0b0,test_seen,2sao,Công nghệ - Khoa học,Tác nhân AI ‘nổi loạn’ khiến Meta gặp sự cố bảo mật nghiêm trọng,0,FP,1.0
+669bd1878eb11863aea514207c0922f103337db2f72b1b7f63badfa61a3cbd94,test_seen,cafef,Đời sống - Gia đình,"Giày trắng ""thất sủng"" rồi! Mùa xuân năm nay chị em cứ sắm ""giày nâu"" đảm bảo mặc gì cũng sang, hack dáng cực đỉnh",0,FP,1.0
+cfc3f0a1b7dd123e21ebd09bbe9c9e849da03f79c880610d95f869ed4e95ffbd,test_seen,thanhnien,Sức khỏe,"Da cá chứa những dưỡng chất gì, liệu có nên ăn?",0,FP,1.0
+3946254ff8e2454b4f1af4e3730b4ccf802e72b1ba7822ca50e92a48b06b626f,test_seen,cafef,Kinh tế - Tài chính,Nguồn cung từ Trung Đông bị hạn chế: Việt Nam đang có những nhà cung cấp gas nào?,1,FN,0.6666666666666667
+23fb74a82170691501ab9a1b95da11522a2abcfac8257ff9248b5ac15feb8260,test_seen,cafef,Thế giới,EU tiết lộ 'giá đắt' vì áp lệnh trừng phạt Nga trong 4 năm qua,0,FP,1.0
+8c96256ff265b5134358e5b07818aa09a5126b81909ff5c8aa39c6d05da3b7dc,test_seen,tuoitre,Công nghệ - Khoa học,Con người sắp biết mình có cô đơn trong vũ trụ?,0,FP,1.0
+5a76aa9ede885941582887320864edcab62dda7001f7a57ffdcb7d1687ecd2e0,test_seen,2sao,Giải trí - Văn hóa,Brad Pitt nắm tay bạn gái kém 27 tuổi không rời giữa lúc gặp chuyện buồn,0,FP,1.0
+830a5ed295b2142e9adf3e56e1eb74a758e8fff8492a05582cef9eee0c8c22b7,test_seen,kenh14,Thế giới,"""Sao bóng ma"" hiện về từ vũ trụ 12 tỉ năm trước, chưa bao giờ rõ ràng hơn",0,FP,1.0
+54575cca5c65ef9caf9f731a93f245f698b0a8975a0ae12ae49f85ff29bd478e,test_seen,cafef,Công nghệ - Khoa học,Công an phát cảnh báo mới tới người sử dụng ứng dụng ngân hàng,0,FP,0.6666666666666666
+418d621d58b31c4a1769a77532267f0a382b182267377ad9c24159ef5ed9cf20,test_seen,afamily,Đời sống - Gia đình,"Chồng mừng cưới bạn thân 1.5 cây vàng, vợ về nhà chất vấn ‘Anh chọn em hay chọn cô ấy?’",0,FP,1.0
+465094b2b655a4938c71d286b71d0df0a79ed27c9ce3c4f454db26545e980314,test_seen,kenh14,Thể thao,Điểm danh 4 team lọt vào bán kết Major League Pickleball 2026 tại Mỹ,1,FN,1.0
+4ea40778913cf6315c7afe4b9ae70a4050cebfd69d7752b4a519ae7b9670e177,test_seen,thanhnien,Thể thao,Highlight ĐH Sư phạm TDTT Hà Nội 2-3 CĐ FPT Polytechnic: Chiến thắng sốc,0,FP,1.0
+faeb975723bf229ae78f3b7e9fc79fde69527ad3b6f0dd58b06788fa0ee86106,test_seen,dantri,Thế giới,"Đặc nhiệm GROM: ""Tiếng sét"" Ba Lan khiến khủng bố khiếp sợ",0,FP,1.0
+2af765be3e9c3b61ad125327e5f795489bec994036187b318461512f5fabdb96,test_seen,cafef,Thế giới,"1,6 triệu xe điện bán ra chỉ trong 1 tháng: Thị trường ô tô toàn cầu đang đổi ngôi?",0,FP,1.0
+b0d96ec825950219af658ac5ecabcae3a30aac4b0d2bba1f5979cf9c059266c3,test_seen,eva,Đời sống - Gia đình,"Đoán tên 10 món bánh truyền thống vùng miền vào mỗi dịp Tết Việt, bé nhận diện được bao nhiêu loại?",0,FP,1.0
+fb2551a2280268dba40c8717357a1a054b89a06cbd118c96a0a031dd3a506e7b,test_seen,thanhnien,Đời sống - Gia đình,"Xa quê hương, bạn trẻ đón tết thế nào?",1,FN,0.6666666666666667
+0c21e3e887bf35e70af36db2dd13b91f2786596df7ecfd229c69c16a400502be,test_seen,dantri,Công nghệ - Khoa học,Phải chăng ngộ độc chì là nguyên nhân dẫn đến sự sụp đổ của Đế chế La Mã?,0,FP,0.6666666666666666
+13abf1db206c8c34e471b9e0e7b14fe4cd3b1405164ccf5b6fc9bc642b6b6f34,test_seen,tuoitre,Giải trí - Văn hóa,10 tuyệt tác trang sức kim cương trong lịch sử Oscar,1,FN,1.0
+da22865b8100563f6d7c3c83cffd197330f8ce821587864e15db4236bd9c27bb,test_seen,thanhnien,Thể thao,"Đội tuyển Việt Nam thêm những nhân tố ‘sắc như dao’ trên hàng công, FIFA ASEAN Cup sẽ cực hay",0,FP,1.0
+5bf83d3215b15a22f7652440bc0f0e3de2ac48e383e6f500ddeca4164008e303,test_seen,tuoitre,Khác,Bixonimania - ‘Căn bệnh’ giả do AI tạo ra đánh lừa cả Internet,0,FP,0.6666666666666666
+135fc04b42b37231fb9ad701ccf6b9189716e573e7c07a78425c4fb266ea3b36,test_seen,cafef,Đời sống - Gia đình,"Hoa sữa gây dị ứng, khó thở: Nhóm người nào cần tránh xa?",0,FP,1.0
+94eeb7abb0dd5f72387bc43986f0069396ae8fc04a0f07128588c21d37960329,test_seen,eva,Thời sự - Xã hội,Những ai được nhận quà Nhà nước trong tháng 7 tới?,0,FP,0.6666666666666666
+3f78a91c1d3238c02977bdf97dbb3f9391c9bf1daf60dfc913d24cce30597ebb,test_seen,2sao,Đời sống - Gia đình,Mèo 'tiên tri' dự đoán kết quả trận Brazil vs Na Uy: Cách biệt sít sao,0,FP,0.6666666666666666
+238f9e8d1816686aacde342a20f039931ef7df31f611d8274ddb1fe5a976ddd3,test_seen,afamily,Đời sống - Gia đình,"Cấm con dùng điện thoại: Giải pháp nhanh nhất của các ông bố bà mẹ ""lười""",0,FP,1.0
+bc81ae4c9dc793273714a3bb954818e1ff1c6594a7431c6968a2d5e225ce6557,test_seen,thanhnien,Công nghệ - Khoa học,"Cổng Ethernet 2,5 G trên router là gì, khi nào nên sử dụng?",0,FP,1.0
+90081b512df322f667a43c0a73e4398f54c54747e1f5138e05f79d808ac5175a,test_seen,dantri,Thời sự - Xã hội,"Đào Nhật Tân nở rộ sớm, nhà vườn Hà Nội “đứng ngồi không yên”",0,FP,1.0
+5c44da29805af8e3d76115537b8c88fc963009ec0137f6dde209c161d5f03e27,test_seen,kenh14,Kinh tế - Tài chính,"Chấn động giới ngân hàng: Một nhà băng tuyên bố sắp cắt giảm 7.000 người, nhân viên khối vận hành ảnh hưởng nặng nề nhất",0,FP,1.0
+fce15328bbf3c12cff54df76db3a3e3e259ae95a3111af4b748ac04f77b70ad2,test_seen,kenh14,Sức khỏe,Cảnh báo từ bác sĩ nhi khoa: Bài học đắt giá từ chủ quan  và tự ý dùng thuốc khi thấy trẻ ho khò khè,0,FP,0.6666666666666666
+c46dc9ced04f6690807124ec0945f4e41f7e914524fbd46e74446a0687cc9955,test_seen,2sao,Đời sống - Gia đình,Một con mèo gây sốc khi tiên tri chính xác đội chiến thắng trong toàn bộ 19 trận đấu tại World Cup,0,FP,1.0
+6c323b8d6952db4380ccbcd802cff51d517f7334ef2d59ddd8672db26de58d00,test_seen,2sao,Giải trí - Văn hóa,Ngôi sao võ thuật hàng đầu xứ Cảng thơm và hôn nhân 27 năm với người vợ hơn tuổi,0,FP,1.0
+1f6df3c214ad18a9add49998ebc1c32e68cb13b3bc2a49949abea1d24c673f82,test_seen,dantri,Làm đẹp - Thời trang,"Á hậu Thụy Vân đẹp ""không tuổi"" sau gần 2 thập kỷ đăng quang, là mẹ 2 con",0,FP,1.0
+793f3d273910298bc23bb131d6bb980c885eb9dba37e5d65e774ad4883bdd184,test_seen,dantri,Sức khỏe,"Nhịn ăn để “bỏ đói” ung thư, người bệnh đối mặt nhiều rủi ro",1,FN,1.0
+a13c9d35c3dfdfc7d50669ac55c637bce1713203480fa990d306ac2f67254603,test_seen,tuoitre,Thể thao,Trọng tài trận Indonesia - Bangladesh bù giờ 2 phút rồi sửa lại thành... 7 phút,0,FP,0.6666666666666666
+bd4efa15947253c808acd3e6ca7daada7e41d798563b368bff81fa928cb8835b,test_seen,dantri,Giải trí - Văn hóa,Sắp hé lộ những chuyện chưa từng kể của gia đình Beckham,0,FP,1.0
+63ef91f60b8d1670df8257646b000bceabbcc4e91b469d82916811d2504dd81e,test_seen,tuoitre,Công nghệ - Khoa học,"Hải cẩu voi chuyển màu tím kỳ lạ, các nhà khoa học hé lộ nguyên nhân",0,FP,1.0
+4fd63026dd46ba2d68071baeaa37d67e1de42908cb350782f9f3dd4da4274a97,test_seen,2sao,Giải trí - Văn hóa,"Sau chia tay mối tình 10 năm, Johnny Trí Nguyễn vướng nghi vấn hạnh phúc bên mỹ nhân kém 24 tuổi",0,FP,1.0
+efcb5a6e9b545f3353270d8e99862c95e5d8174a6d25b8db8cedecf179dfedbb,test_seen,dantri,Du lịch - Ẩm thực,"“Cứu” cây xoài cổ hơn 300 năm tuổi có dấu hiệu lão hóa, suy kiệt",0,FP,0.6666666666666666
+2513cfe60c270aed7a7040cdbc388999dcb6b424a826775a3bd25bdac4301a94,test_seen,tuoitre,Thế giới,"Anh lính Nga sống sót kỳ diệu khi bị gấu đuổi, dừng lại để đối phó lại bị sét đánh",0,FP,1.0
+04d7e9cecd397dc4186357537d7c73152186f4734592ec88a0c707b8a7dfa957,test_seen,tuoitre,Thể thao,Buồn cho U20 Việt Nam,0,FP,0.6666666666666666
+bc918f10a337b4fb7489d80374e1df0eb7a7434b5e464ce831bfeb9767437956,test_seen,thanhnien,Thời sự - Xã hội,Vì sao gần 30 căn nhà ở TP.HCM ngập từ tối đến sáng? Phường giải thích,0,FP,0.6666666666666666
+9f4c6afb325ac8cdb603b48b743b98b2e0510ced2bdc822b2e3e4ac5288e7e80,test_seen,thanhnien,Thế giới,Năng lực lọc dầu Venezuela hiện ra sao?,0,FP,1.0
+2bb35d99ccfa1c002deeeb8417ea024768883647f130a501b45db87a70aca01e,test_seen,cafef,Kinh tế - Tài chính,"Tin vui cận Tết Nguyên đán 2026: Khoảng 15.000 lao động xa quê nhiều năm tại tỉnh này bất ngờ được hỗ trợ 1 triệu đồng/người, điều kiện thế nào?",0,FP,1.0
+c2acac30f1423ec823ba8bfa0dea15b42489621bc8681d7cc232f73487bfecee,test_seen,thanhnien,Công nghệ - Khoa học,Windows 11 dính lỗi lạ khiến hàng loạt ứng dụng 'đình công',0,FP,1.0
+3370925c20d2adc833813a4de95f8dc796b19280708ec9b7e62fd3a07c91d23d,test_seen,tuoitre,Giải trí - Văn hóa,"Hé lộ hình ảnh Doraemon du lịch Việt Nam, đội nón lá và mặc áo dài",0,FP,1.0
+d01c995d5af1ebdca4abf006518edcd9144e236884d927d67fed4394d97f94cf,test_seen,cafef,Đời sống - Gia đình,Lời khuyên cho những gia đình đang dùng bếp hồng ngoại,1,FN,1.0
+c2d2a07f9be765e8098304c5163f540ce37002bcb403fd5852700d0e4a553f8c,test_seen,cafef,Kinh tế - Tài chính,CEO Phạm Nhật Quân Anh đón tin vui bất ngờ từ Philippines,0,FP,1.0
+3b4665e07ff0bd6805a3c1e4c9ef9fcd160923a3355d3382923af50f58a86086,test_seen,kenh14,Thời sự - Xã hội,Xuất hiện quầng mặt trời lạ trên bầu trời ở Tuyên Quang,0,FP,0.6666666666666666
+e93d0964c2189399ace5b35d7190e21f7c4a8258e157fd36d2151b1786f3bf38,test_seen,cafef,Kinh tế - Tài chính,"CEO Phạm Chí Nhu 'flex':  Cứ 5,5 giây lại có một sản phẩm Coolmate đến tay khách hàng",1,FN,1.0
+17099911999ebdeced3a0e654c49a61c4f6eb1c35437b714f7400f50fd388235,test_seen,2sao,Đời sống - Gia đình,Ronaldo bị chế giễu ngay trước World Cup 2026,0,FP,0.6666666666666666
+e3c8f857b79029d4a93c7d76b78fe04b1dc3595dbdc742368d22940d448c8668,test_seen,afamily,Làm đẹp - Thời trang,"Ít ai biết: Toner acid có thể giúp giảm mụn, khử mùi và làm sáng da từ đầu tới chân",0,FP,1.0
+8d974c998f31e85b0a6e7fb96dcedc67f70db28a42f2af1a2d2d52dd58f8519b,test_seen,kenh14,Du lịch - Ẩm thực,Tin vui: Toàn bộ người dân Hà Nội và du khách được miễn phí dịch vụ này suốt 5 ngày nghỉ lễ 2/9,0,FP,1.0
+3f5b7ee0209496b4962affe37b0a675557618a324d79afc90a144d2733f4b8e3,test_seen,thanhnien,Công nghệ - Khoa học,Không ai có thể sa thải Elon Musk tại SpaceX ngoài chính ông,0,FP,1.0
+e5bc8601bfe403fb1cc778309d7bbc9fb915d842ce8b0c0da7ab710edeade69f,test_seen,cafef,Bất động sản,"Sau nửa năm khởi công dự án ""khủng"" có tháp tài chính 108 tầng, doanh nghiệp của Madame Nga bất ngờ có động thái mới tại tỉnh giáp Hà Nội",0,FP,1.0
+04d0738ef9f03d62f85265266b1dd5fa09734989470b1f9ddd5e7af626634e0c,test_seen,eva,Thời sự - Xã hội,"Cô gái khiếm thị từng chỉ hiểu 10% bài giảng đỗ 7 trường ĐH TOP thế giới: Khi ""ước mơ"" không bao giờ có giới hạn",0,FP,0.6666666666666666
+fe6149f539d7a4d6b3b20f30cb527a0eb1b1e425a6010e25730591a0d3f4669f,test_seen,2sao,Giải trí - Văn hóa,Phản ứng của Thu Trang sau khi xuất hiện thông tin bị tai nạn nghiêm trọng,0,FP,1.0
+fa56e3a33ad61f9341b54169cc286ba13f2dd3eee30dce8105a66afa651c5fa3,test_seen,eva,Thời sự - Xã hội,"Mận hậu giảm giá sâu chỉ còn vài nghìn đồng/kg bán đầy thị trường, người háo hức, kẻ ngó lơ",0,FP,1.0
+088b27fb94bbefcddf27268568d882f6a3a3f62bb30ac598911e69b88eebff7a,test_seen,2sao,Làm đẹp - Thời trang,Người đẹp nào sẽ đăng quang Miss Grand Vietnam 2026?,0,FP,1.0
+2aad605a3346d34486c6a547f53393865da7b783e271d8344c2c9cfc7db3e18f,test_seen,cafef,Đời sống - Gia đình,"Ngân hàng Vietcombank đầu tư vào ngành công nghiệp mới, để khai thác ‘kho báu’ dự kiến bằng 9% GDP",0,FP,1.0
+5d51201c97c8c608bd75ef42d3edc5c1c8419db1f015b057e03f787090cc2df9,test_seen,2sao,Tử vi - Phong thủy,"Dự báo thay đổi trong vận khí của các con giáp Tý, Dần, Thìn, Tỵ, Ngọ, Thân, Dậu, Tuất từ 9/3/2026",1,FN,0.6666666666666667
+e9437548ad89c81e6237d6d4c816971795c189f9b174262f6b9d612880103b3b,test_seen,dantri,Thời sự - Xã hội,"Xôn xao hình ảnh 6 phụ nữ nhảy trên bạt nhún ""giữa đường ở Hà Nội""",0,FP,1.0
+34d48295162cfee29f48b6ce3e0e597f261d890b2573554f57f86d747c199256,test_seen,afamily,Giáo dục,Người Việt đứng sau 110 công trình quốc tế giải mã 'hộp đen' AI,0,FP,0.6666666666666666
+89c8b6f5764d06623046b0776c48cd7c6ed561aab93b95ee9ece19f7640049b0,test_seen,dantri,Du lịch - Ẩm thực,Máy bay Mỹ quay đầu khẩn cấp vì tông phải... chó sói,0,FP,1.0
+82060dab4c5d51b3347dccdaf2eff3b5c410bbec1a625a707a773a65e54aa20b,test_seen,kenh14,Thế giới,"Hoảng loạn cảnh lũ dữ càn quét Australia, ô tô bị cuốn lật dưới cầu, hàng trăm người tháo chạy trong đêm",0,FP,0.6666666666666666
+1971632b77b67ce3a6fb9fddeac6ff879725e9f9619e5dfa284128caf0fe1a8a,test_seen,cafef,Đời sống - Gia đình,Thánh meme Haaland nhận 4 kỷ lục Guinness,1,FN,1.0
+8f2bf19fb562a01fc2a0d0c01941f1aaf4daf06d024bb0dda14234659b024124,test_seen,tuoitre,Thể thao,"Tuyển Anh giành hạng 3 World Cup 2026, sau khi hạ Pháp ở trận đấu 'điên rồ' với 10 bàn thắng",0,FP,0.6666666666666666
+fe94e8335d3e0ccb118bad92e567fcdf5691eb4d0ca48dbf63be34afca17bb6a,test_seen,thanhnien,Thể thao,Tay vợt Hồng Kông tạo cú sốc trước khi dự giải cầu lông Việt Nam mở rộng,0,FP,1.0
+c1ea8ae736240ba87d99549b365b668bf8fdf70070cacb128ca265f3c3ef3780,test_seen,cafef,Kinh tế - Tài chính,"Không phải Ford Ranger, đây mới là mẫu bán tải có doanh số tăng mạnh nhất năm 2025",0,FP,1.0
+92a738fbfa2c15f0a17606f0e70cc06738e18d855397e97f25064dd211ab43f1,test_seen,dantri,Đời sống - Gia đình,"Bê bối của vị chủ tịch tập đoàn công nghệ ở Trung Quốc thổi bay 7,5 tỷ USD",0,FP,1.0
+9be01c44bf737d6861b65db8688d591b6df08ec56967df0599e6cdaab5f0017f,test_seen,dantri,Thời sự - Xã hội,Lý do khiến 10 người tắm biển Nha Trang bị sóng cuốn ra xa,0,FP,1.0
+150fab75a8fb2ce9a47f845ad280e5e1a45747353134901cd54f4c463f7dbbc9,test_seen,thanhnien,Công nghệ - Khoa học,Vì sao TV không dùng màn hình AMOLED như smartphone?,0,FP,0.6666666666666666
+a65b62e7a3716ce0ff3ec5777f314bba0d517777ee0663a1a67e0da630374054,test_seen,thanhnien,Thời sự - Xã hội,'Cô tiên từ thiện' Trúc Phương khai dùng ma túy vì 'buồn chuyện tình cảm',1,FN,1.0
+887a82c20549d230735161e65fe2de2a1adeda804015affe0936ebca5a23ebc0,test_seen,2sao,Thời sự - Xã hội,'Tổng tài' Nguyễn Văn Thiên không được hưởng án treo,1,FN,1.0
+3b6ff9010c648464cce3ffb99ce3120d2b4e6041e78b8799340e758ce4e53995,test_seen,kenh14,Giải trí - Văn hóa,Duy Khánh làm rõ thông tin rút khỏi show Anh Trai Vượt Ngàn Chông Gai,1,FN,1.0
+65021fb8b09c84760f107c663df942f6179360f910181fb25d179cc14724cc43,test_seen,afamily,Giải trí - Văn hóa,"Hoa hậu Tô Diệp Hà đẹp yêu kiều với áo dài, đón đại lễ ở địa điểm nổi tiếng",0,FP,0.6666666666666666
+6ae0a311cb6efa0edd92a36e038ddf1adc8fff61ae125b2f08f2863d642b4e83,test_seen,afamily,Thời sự - Xã hội,"Tịch thu 65,5 tỷ đồng tiền mặt và loạt thiết bị bí mật trong một căn hộ",0,FP,0.6666666666666666
+3866aad1b3984f455fe48648aec27f15c9224e0c44a0adcd56a373ec5ce2e09a,test_seen,kenh14,Giải trí - Văn hóa,Chuyện tình cổ tích hơn 3 thập kỷ của Messi và nữ người mẫu xinh đẹp,1,FN,0.6666666666666667
+b3feb367bc59feb248ab0f7309d5b3cc07f7dcca4084a0fcd82985ac76c9ffe7,test_seen,tuoitre,Thể thao,CLB Đà Nẵng 'nghỉ Tết sớm nhất' V-League 2025-2026,1,FN,1.0
+99f8eac5843fc1eeeefefe23feedb758c51a4351051d4f554587ece149832341,test_unseen,vietnamnet,Công nghệ - Khoa học,"Giải mã công nghệ, sức mạnh thật sự của tên lửa DF-11A Trung Quốc",0,FP,1.0
+55a040221a41102cf9e2cfd6a26aa0217244364fb5f03ab445d25595b3faa813,test_unseen,yan,Giải trí - Văn hóa,"Sau fan-con đầu tiên trong sự nghiệp, Ái Phương trình làng MV “Buông lòng”",1,FN,0.6666666666666667
+8a2c6ac3f632d260b0a27c5b77a897a96efb0bd69c74582314bac69ad61540ed,test_unseen,yan,Giải trí - Văn hóa,Liên minh Quý Tử - Bềnh Bồng “Anh trai vượt ngàn chông gai” chạm tới cảm xúc khán giả,1,FN,1.0
+842d9ec55d62fc902b06d6dd98f3fe32b282bc24df9ce904c541ff274fb53449,test_unseen,yan,Giải trí - Văn hóa,"MV ""Mirror"" của Chi Pu: Hành trình soi chiếu bản ngã và dấu ấn đồng hành của Geely",1,FN,1.0
+356ebcedfee208e2c91f5f87c08d230d82edd83c6cc647dea115defb8306ed3d,test_unseen,yan,Giải trí - Văn hóa,"Tăng Phúc lập chuỗi thành tích ấn tượng với dự án ""Sun Song""",1,FN,1.0
+b4c3eb84e2aa57614eb49f7eac8101410c372e6e5fc809ed1c3a2ff15429978e,test_unseen,saostar,Giải trí - Văn hóa,Tình trạng của Yeri (Red Velvet) sau khi bị gãy cổ,0,FP,1.0
+80ba964f5d62fea5936bbd4bf88a1788d39d62d7b1495ad12c142afa4af6968b,test_unseen,vietnamnet,Thể thao,HLV Kim Sang Sik chỉ ra mối nguy hiểm nhất của U23 Saudi Arabia,0,FP,1.0
+16611da8bfe254df7f1d5b3a3dc9bd508c1f3312a060d7caa0b291178001187c,test_unseen,saostar,Giải trí - Văn hóa,Mừng cho Hồng Đăng,0,FP,1.0
+eaf287cb9b5e5c33d5d808ac215ff99f5d24abddcbc88bc832d4f3d995479422,test_unseen,saostar,Giải trí - Văn hóa,"Mỹ Tâm hạnh phúc với con số 1,6 triệu từ khán giả",1,FN,1.0
+bfc4d4f0d1bfe7f2175f2758fc1ced9e74dd1b1a272f22622d37062b0f7637e8,test_unseen,saostar,Giải trí - Văn hóa,"Cha In Pyo ra mắt sách, từ 'ông hoàng phim Hàn' đến nhà văn được độc giả tìm đọc",1,FN,0.6666666666666667
+c96f7db3b51bc17b39bf9a0811939f95739fcf492a1285148896b81418dfa13e,test_unseen,vietnamnet,Thời sự - Xã hội,Cận cảnh khu nhà siêu nhỏ chỉ vài m2 ở trung tâm thành phố sắp thay đổi diện mạo,0,FP,1.0
+6dbcd09fd9e2383ddc8696537d6307969a0688398ed426fb9bf80758582340eb,test_unseen,vietnamnet,Pháp luật,"Chồng của ‘bà trùm’ trốn khỏi Viện Pháp y tâm thần, tổ chức 'tiệc' ma túy trên bãi biển",0,FP,0.6666666666666666
+2fce40ef8b54b47e9b7020f809f2aa413a36e68454ef9eec3969ef5b0ef05f4c,test_unseen,vietnamnet,Giải trí - Văn hóa,Giám đốc Nhà hát Nghệ thuật Đương đại Việt Nam đón tin vui,0,FP,1.0
+d260a3ad2fa845f6e6ee923de921b68585ad75ac3c0c947297a7af8b702f6c8e,test_unseen,yan,Khác,Món phụ kiện được Helly Tống và Phillip Lê “diện” cùng phong cách sống tinh tế,0,FP,0.6666666666666666
+626d1d95196e938c4ffcdce899b42bf5cdd0eecf3e3458c786ef63056165075f,test_unseen,vietnamnet,Kinh tế - Tài chính,"Bạc rơi không thấy đáy, người 'đu đỉnh' lỗ gần 65 triệu đồng/kg",0,FP,1.0
+96f6e6469c12515c777ec238630c355e4c560dbb26c480b0d5dacae9fc6868a5,test_unseen,saostar,Giải trí - Văn hóa,Top 3 phim Hoa ngữ khắc họa hành trình lập nghiệp chân thực,1,FN,0.6666666666666667
+97e2af61b298b5eda5ba79597c14c9a7880e89762815a7563fa1e36dd2bd1981,test_unseen,saostar,Thể thao,HLV đẳng cấp World Cup ôm mặt bất lực nhìn Indonesia thua đậm tuyển Việt Nam,0,FP,1.0
+711a8d3fd89658881a3bce2554671ecbe05cc4d140e8e373d01859c47c8d4829,test_unseen,yan,Giải trí - Văn hóa,"""Cảm ơn người đã thức cùng tôi"": Tiếng nói riêng trong mùa phim Tết",0,FP,0.6666666666666666
+8a5fcf99328283acbaf5ef54c89f25c653f14bea235a84970ea7416e4925c5b3,test_unseen,saostar,Thời sự - Xã hội,Lộ diện thủ phạm trẻ tuổi trộm cắp táo tợn giữa khu dân cư ở Hà Nội,0,FP,1.0
+8515698a765747ce19acb4c4e86c8d4be6ad4af4554ed65aa665157940632a29,test_unseen,saostar,Giải trí - Văn hóa,Quốc Thiên công khai gọi Hòa Minzy là 'cô dâu',1,FN,0.6666666666666667
+7aa1a1edf781135272a9470ce31ff35b3f7203d8d2eea595a6eb8105952effb8,test_unseen,saostar,Giải trí - Văn hóa,"Phim Châu Tinh Trì phát hành phần đặc biệt, hé lộ những tài năng mới",0,FP,1.0
+fc44fb751f03e0fa4b2fa6e3d1b613c1521064d9a8748901fc672dbbd3723665,test_unseen,yan,Làm đẹp - Thời trang,Trải nghiệm “giải phóng” tại Shefit by PCS Quận 1 chạm đến cảm xúc của nhiều phụ nữ,1,FN,1.0
+9c02f0860f58f2a0e724c91bfce4922140ea70cef557cf131a1a8384c1ae3896,test_unseen,nhandan,Thể thao,Rộn ràng những bước chân xanh tại Thành phố Hồ Chí Minh,1,FN,1.0
+87c98bf4baa0424101e3d42e5e2e6453cf895bb53fef1fb0967c3da025cd42a4,test_unseen,vietnamnet,Giáo dục,"Bị 'lộ tẩy' khi đi thi hộ, người đàn ông viện lý do vì chữa bệnh nên mặt già hơn",0,FP,1.0
+e7a4dc43e2ead20ec03ff40a9b2594f453de3a84317137897163bf6acf3c0b8a,test_unseen,yan,Giải trí - Văn hóa,"Louis Vuitton mở cửa hàng nam đầu tiên, dàn sao Việt hội tụ",0,FP,0.6666666666666666
+b06c41560f1b9d4bd9666cc0471e9bee695e080c31b3cfcada7724d11e005a43,test_unseen,yan,Khác,"Khi TADA hoá chuyến xe thành ""trò chơi thực tế"" dịp Tết bằng thử thách “săn MÃ”",1,FN,0.6666666666666667
+7cb9a530a608111cadf907b164790cafc81a4a7b6f572dbff9dcf938a219271d,test_unseen,saostar,Làm đẹp - Thời trang,Xu hướng áo khoác thống lĩnh làng mốt năm 2026,1,FN,0.6666666666666667
+b14d207e384f3434d3d45272be27f3d829772b194b4080a6269ae20ff40feb43,test_unseen,saostar,Giải trí - Văn hóa,Tiếc cho Hoa hậu Ý Nhi sau Miss World Vietnam,0,FP,0.6666666666666666
+c357561b3a1ed88c95206e3022b539ccc58a6ea92ece2c8d838e4d6c1eb80f7e,test_unseen,saostar,Giải trí - Văn hóa,"Tóc Tiên mặc bikini hai mảnh bé xíu khoe body khét lẹt, visual chuẩn 'gái độc thân'",0,FP,0.6666666666666666
+57d548d79a55feecf8be36eb0d89eb6b6c489c6fdc031a8047bf6d47552291bb,test_unseen,yan,Làm đẹp - Thời trang,Giáo sư Thái Kim Lan làm “nàng thơ” cho VUNGOC&SON ở tuổi 85,1,FN,0.6666666666666667
+9048fbf7b90feee53eb23f046a2fd4804809e3e84d408e84cf9f58cc2bc08c5d,test_unseen,saostar,Giải trí - Văn hóa,Tuyên bố của Mạc Văn Khoa về tin vỡ nợ 100 tỷ,0,FP,0.6666666666666666
+98553acd9f564c28fb81131379768f2f27fc6d17ee117d9602fcf37da36dde92,test_unseen,yan,Giải trí - Văn hóa,Binz kể lời xin lỗi muộn màng trong MV “Hững hờ”,1,FN,0.6666666666666667
+fe9dabc029f7e5cc0d91c26811e53bb6c8b7f6890df22e21e869bb8baec66226,test_unseen,vietnamnet,Pháp luật,Thủ đoạn của nam nhân viên môi giới ô tô lừa hơn 4 tỷ đồng của ngân hàng,1,FN,1.0
+7d97a71a7401c6b6daf43abd1470adbba2308d771a879e40c0ea2461edb0d182,test_unseen,vietnamnet,Kinh tế - Tài chính,Cách gửi tiết kiệm 1 năm lấy lãi hàng tháng,1,FN,1.0
+8e8353eeb48f00857a950eb0e69751c67fb54a63f9f2e2525757766fdd6fd6cf,test_unseen,yan,Giải trí - Văn hóa,Gavin Nguyễn và góc nhìn về “sự độc bản” của thế hệ nhà thiết kế trẻ,0,FP,0.6666666666666666
+ffab59df2153ffc6e09318bf42c5730c831d8cb9366dd6e37bdb6aec1574f41a,test_unseen,vietnamnet,Thế giới,Một loạt vụ nổ bí ẩn làm rung chuyển thành phố Frankfurt,0,FP,1.0
+9ac537d797b62be2b16977065b17d6ded68bd898c62444818151fd7f7e03dc39,test_unseen,saostar,Giải trí - Văn hóa,Midu hiếm hoi khoe chồng doanh nhân,1,FN,0.6666666666666667
+59ca6b51483eee260957ac0d42fa7458c2bfa953452ed5106f3b9452e170ed2a,test_unseen,vietnamnet,Đời sống - Gia đình,"Xúc động con trai 63 tuổi 'dốc hết tiền', đi tìm người mẹ đã mất 40 năm",0,FP,1.0
+237686aa8ef718b980915d9b4b355316f41fce759322f0962161475da918becb,test_unseen,saostar,Giải trí - Văn hóa,Đẳng cấp của Shakira với ca khúc World Cup mới,1,FN,1.0
+602efc4f36088d901727b72b534c7910c97a461ca942b4d7060f65e0d15cba23,test_unseen,yan,Giải trí - Văn hóa,Running man Việt Nam 2026 chính thác ra rạp tập đặc biệt,0,FP,0.6666666666666666
+f33ab0115331b1a7fd255698cf1f6c87ce9f6964cf3dd62d5df6c812da24f45b,test_unseen,saostar,Thế giới,"Đồng Yên Nhật giảm sâu kỷ lục, áp sát đáy thấp nhất 40 năm",1,FN,1.0
+e1592bfb82b49bf614873f4023b2f4fa76ad6974df614f5e2ab16b4644d9c829,test_unseen,saostar,Giải trí - Văn hóa,IU gây tranh cãi vì diễn xuất trong phim mới,1,FN,1.0
+016819b805567d73c84ef78acc49071ca2c330f2b4b0c60ff92e32b071e59cb5,test_unseen,saostar,Thời sự - Xã hội,"Điểm danh những khu vực ở Hà Nội sắp có mưa dông, thời tiết diễn biến xấu",1,FN,1.0
+08ac0d52077c01251a9cb4e35353088cebf135efb9f162a6711ef17bd49d3832,test_unseen,saostar,Giải trí - Văn hóa,"8 bộ phim Hoa ngữ nhẹ nhàng, mát lành đáng xem để thư giãn",1,FN,0.6666666666666667
+c392801bb7131d6008f10d938aaf9e24825cbd4688daa5cf1dc35cddf179dc02,test_unseen,saostar,Giải trí - Văn hóa,Hành động của Jimin (BTS) giúp lan tỏa điều tử tế,1,FN,1.0
+af443e17d016f0931af44271096efd21f921d23376458cbf72d919b14b1c52a1,test_unseen,saostar,Giải trí - Văn hóa,Hương Giang phản ứng sau số tiền 264 triệu của Hòa Minzy,1,FN,0.6666666666666667
+4e8d6577629ce1369b9514caffedac49343d8ce32479cb113edada52c1c07056,test_unseen,saostar,Kinh tế - Tài chính,Giá xăng dầu hôm nay 11/5: Tăng nhẹ,1,FN,1.0
+e8628af532ffca58a2dbe4c9a9cfdbd0bde3cb0dfa1ae5122aca64d09dcfd7ad,test_unseen,yan,Làm đẹp - Thời trang,Những gam màu “mặc là đẹp” GenZ yêu thích mùa xuân hè 2026,1,FN,1.0
+6598e325683f39655bed24d91feaa259c71d1d1771b4c3a4fcd400cb070e7f83,test_unseen,vietnamnet,Sức khỏe,Chi phí tầm soát ung thư có được bảo hiểm y tế chi trả không?,1,FN,1.0
+7fe772debadc7b0341c15cf20566def761bb86b80d05932a7c17989a53e14f84,test_unseen,yan,Giải trí - Văn hóa,FBBOIZ “đánh úp” album mới sau nhiều năm hoạt động riêng lẻ,0,FP,1.0
+4109ae3c5bbadaeb9bee1b39e38801777cde01f80438b91713479ec2e9051e32,test_unseen,saostar,Giải trí - Văn hóa,Hari Won 'tương tác vật lý' Trấn Thành trên sân khấu Làn Sóng Xanh,0,FP,0.6666666666666666
+51a440f6d5cec8eb338b049b466c26990b647a3fa1d356f61599a4aad0d9447a,test_unseen,vietnamnet,Công nghệ - Khoa học,Các 'ông lớn' AI Trung Quốc 'đốt' tỷ USD lì xì người dùng dịp Tết,0,FP,1.0
+78518d10a51e533c849c0ea1a40f4dd4799b106f14963c5bb2add8566e0fb3ad,test_unseen,saostar,Kinh tế - Tài chính,"Giá vàng hôm nay (11/2): Vàng nhẫn 'căng như dây đàn', người mua chịu áp lực lớn",0,FP,1.0
+de01a485f1433acfdbaa3ecc95eb486884d2365a4adccbc427c360a8de730297,test_unseen,saostar,Giải trí - Văn hóa,Lộ diện giám khảo quốc tế tại Miss Universe Vietnam 2026,0,FP,0.6666666666666666
+a7d660a2643b1e2082ae33b0ba376d7118ab65080275d2a9e86c1a675a9ae9a2,test_unseen,saostar,Thế giới,"Quả cầu lửa bất ngờ xuất hiện giữa lễ hội, hàng trăm người hoảng loạn tháo chạy",0,FP,1.0
+0424f578ef24a4404ec4844c4d349b98acca32ef16aedcb9232ecf8dee0f285c,test_unseen,saostar,Giải trí - Văn hóa,7 bộ phim Hoa ngữ hay nhất tháng 3/2026 của Tencent,1,FN,0.6666666666666667
+a4e03049711aca868df643a8e4b0555c404772e590bef9e7927e8b6d18049e61,test_unseen,vietnamnet,Bất động sản,"Thừa kế đất của người có công, con có được giảm tiền sử dụng đất?",1,FN,1.0
+f430db95d2715413c1110132289e425d57276d57ca32b8fdfeda478df9d3133c,test_unseen,saostar,Thời sự - Xã hội,"Clip: Người đàn ông vừa nổ xe máy, diễn biến tiếp đó không thể ngờ tới",0,FP,1.0
+7d647b87f5417a19f3e156960612c88605cf75ff03d98fc2a83e8f6212694dec,test_unseen,saostar,Giải trí - Văn hóa,Số tiền 318 tỷ đồng liên quan đến 'chồng' kém 14 tuổi của Ốc Thanh Vân,0,FP,0.6666666666666666
+8c4a945b9221659b5186064acb805fa7bd5a81aadac6a113871eb7aac2120150,test_unseen,saostar,Làm đẹp - Thời trang,Xu hướng váy thịnh hành vào 2026,1,FN,0.6666666666666667
+6e9a60aece2e3e0d84b6f1cb71293093adf4ce2f41b68b999ff121c3dc8a1ff1,test_unseen,vietnamnet,Giải trí - Văn hóa,"Bom tấn có Trấn Thành lồng tiếng hốt bạc tỷ, phim của Thanh Hằng chìm nghỉm",0,FP,1.0
+6ae0a1094117bbee98073a1676292220cea5fad6b1a9b8c538bf2645d90b1366,test_unseen,yan,Làm đẹp - Thời trang,Bí quyết layering mùa lạnh: Những item càng phối nhiều lớp càng đẹp,1,FN,0.6666666666666667
+a20cf44e358085f57863519d78806859c893e7ca267e9d7c00f36a365086f87d,test_unseen,yan,Giải trí - Văn hóa,Châu Khải Phong bất ngờ khi “Bên ấy em có ai rồi” bùng nổ đầu năm 2026,0,FP,1.0
+01440c68725870ba7816000a1fe2216c3bcfac700ccf585fc4aee2e31eed5611,test_unseen,saostar,Thể thao,Đức đại chiến Bờ Biển Ngà: Bài kiểm tra thật sự của cỗ xe tăng,0,FP,0.6666666666666666
+da785b0b285a6e2305bccd109875becdfe38a6675b0a56a368f15e6dc53c4400,test_unseen,saostar,Giải trí - Văn hóa,Diệp Lâm Anh khoe ảnh diện đồ tắm nóng bỏng mắt lái mô tô nước,0,FP,1.0
+6b1a23f05e44cb3027a0d7653fc7c46dc00e25e9319885cc2c48cfc3379527c6,test_unseen,vietnamnet,Kinh tế - Tài chính,"Giá vàng rung lắc mạnh, các yếu tố tác động hình thành ngay đầu năm mới",1,FN,1.0
+9e647221cea76d31bf9504b6b25c7bb2c4a9f09a321d3d9431bcc278f00da07e,test_unseen,vietnamnet,Pháp luật,Vụ con trai đốt tiệm văn phòng phẩm khiến cha tử vong: Nghi vấn còn người mắc kẹt,0,FP,0.6666666666666666
+b9c759710b5dec3b9eda6479efa0ce79b3ed6207e133654b73074124073cec8c,test_unseen,yan,Giải trí - Văn hóa,Lộ diện những thí sinh triển vọng của “The Face Vietnam 2026”,0,FP,0.6666666666666666
+d6aecb448a4e6556386213e086d86d934f3ef9dbb5c834353d01fc1300742c2e,test_unseen,vietnamnet,Kinh tế - Tài chính,"Phát lộ chiêu trò kinh doanh, giấu nguồn tiền của vàng Bảo Tín Minh Châu",1,FN,1.0
+022e73af3d3f0dd1fca5f8a69538976641c5804c6b0f64d1403a29239804f21b,test_unseen,vietnamnet,Giáo dục,Loạt trường lo rủi ro khi chỉ dùng 1 phương thức xét tuyển cho mỗi ngành,1,FN,0.6666666666666667
+68c337f21a73d7d765cbf2a02aee68ff1916d4659e7970ac08f0d369b98bb5a6,test_unseen,saostar,Giải trí - Văn hóa,Hứa Minh Đạt nói một câu về Hoài Lâm sau tâm thư xin lỗi,0,FP,1.0
+5dadce76658fd3680775790eb577772ed90e4a74894a91cdd2e1a0cf966f5462,test_unseen,vietnamnet,Pháp luật,"Người đàn ông đi xe máy đến cầu bất ngờ nhảy xuống, không ai kịp ngăn",0,FP,1.0
+8ac088c3f7258423d862fea8897b11d6b0a3e6683d8a6d5cd82282a988f33f2c,test_unseen,vietnamnet,Giải trí - Văn hóa,Hé lộ cuộc sống ở Pháp của cặp nghệ sĩ Việt lừng lẫy một thời,0,FP,1.0
+9b3772b7dd89d6d04890bfb722111ba3c4c03b2dc1a04c661bdbb142e9d55fe7,test_unseen,vietnamnet,Pháp luật,Danh tính người đàn ông 36 tuổi nhiều lần xâm hại một bé gái,0,FP,1.0
+2ea12805d29b68a74fb5260790b86ab650686a37bcd2d5b4a5b14faf71c0269a,test_unseen,yan,Giải trí - Văn hóa,"Đạo diễn Phạm Vĩnh Khương: Khi chiếc điện thoại trở thành ""xưởng phim"" triệu view",0,FP,0.6666666666666666
+d4a653c4443cd1ed5c25b67d639ecfcb55721bf3f6ce9355358a8a67aa2270de,test_unseen,vietnamnet,Giáo dục,Một văn bản 'tạm thời' của Bộ GD-ĐT tồn tại hơn hai thập kỷ,0,FP,0.6666666666666666
+1feccf26ac7f059f4e2394d5f3fefeb40fe4723a1525b2cdd3fe06500f245d30,test_unseen,saostar,Giải trí - Văn hóa,Ít ai được như diễn viên Lan Phương,0,FP,1.0
+74d49f35bc644627a667e04a326fa2ba2736fd3d5f4e77ad88e8c3a4db057814,test_unseen,yan,Khác,"Khuấy đảo mùa hè cùng ""vitamin sea"" siêu đỉnh và loạt sự kiện tại Crescent Mall",0,FP,1.0
+49e5e4a3c13d31e21d965ee037a786a3d19f990a612114e990ca0a64c43fc86a,test_unseen,vietnamnet,Thể thao,MU sẵn sàng ‘phá’ hợp đồng 45 triệu euro để có sao La Liga,0,FP,0.6666666666666666
+c14ebe62469476ccff42abb3cce813fb72cc2967836b156d7e9cc65c976746d2,test_unseen,vietnamnet,Đời sống - Gia đình,"Người Việt ở Pháp ám ảnh nắng nóng chưa từng thấy: Nhà như 'lò hấp', ô tô 53 độ C",0,FP,1.0
+7d0f004f87555357fda2f4532ca5f411b1d4ea08a911a13fc0b0cfa3faffa7cf,test_unseen,saostar,Giải trí - Văn hóa,Không có phép màu với nghệ sĩ Xuân Hinh trên hành trình quốc tế,0,FP,0.6666666666666666
+603ec38a9bc6ca15dc4cabed31690df3c8ae1b4a6c69b728d3648460092711bd,test_unseen,saostar,Giải trí - Văn hóa,Jungkook củng cố vị thế 'ông hoàng streaming' với thành tích hiếm có,0,FP,1.0
+6a6108d6c1c8d4a01d4a7acb53cf8474e9a7f181f47486511cd638bcdde483d5,test_unseen,saostar,Giải trí - Văn hóa,Tiếc cho Trúc Anh 'Mắt Biếc',0,FP,1.0
+88ac081160e8022fa8461126da3dc264caea53bbad73c18761fb909ee5111191,test_unseen,saostar,Giải trí - Văn hóa,Top 9 phim Hoa ngữ có chỉ số phát sóng cao nhất năm 2026,1,FN,0.6666666666666667
+f7f4b661114a78893a8af3e58adf034d91117c91ec682f4fa9cddbb35320acb3,test_unseen,saostar,Giải trí - Văn hóa,"Rosé bị gọi nhầm tên tại Met Gala 2026, cộng đồng mạng bức xúc",0,FP,0.6666666666666666
+b64c69109e66a19f97fce1e8658ce10a8963e7b1c0ba64b51d4753ec659accaa,test_unseen,vietnamnet,Giải trí - Văn hóa,"Tài tử cao 1m93 khoe cơ bắp cuồn cuộn trên màn ảnh, nhận cát sê 780 tỷ",0,FP,1.0
+5c081e2920e77bb3647c89cda53c493ed6d59097aaaa727a90dbfd1513e81fea,test_unseen,yan,Khác,Vũ điệu “Bước Tới Tết Mới” khuấy đảo cõi mạng: Mang không khí Tết rộn ràng khắp nơi,0,FP,1.0
+cd1b9737f3ad2ad60b503460906e402ade96c47d98b5a6e62a5fcdfb882335bd,test_unseen,vietnamnet,Sức khỏe,Hà Nội hối thúc lập danh sách người dân khám miễn phí 12 nhóm bệnh,1,FN,1.0
+6f719f2decc2f48171d1f328df7b9e8c052743bf4c816129af3d3b625dadb729,test_unseen,yan,Khác,Người phụ nữ hiện đại đứng sau thương hiệu trang sức tại Đồng Tháp,0,FP,0.6666666666666666
+dbf472b31018a29461fe493da888b72b4610feac0115f18edec651ea486fa257,test_unseen,saostar,Giải trí - Văn hóa,Diễn viên Ngọc Tưởng nhận xét khi phim Mỹ Tâm sắp đạt 100 tỷ,1,FN,1.0
+f352408bb59a9583dfb1fd5033924ea9a21e3c0ed9389c3349da24d05b1ce513,test_unseen,vietnamnet,Giải trí - Văn hóa,Nữ diễn viên 52 tuổi sống sót sau trận động đất khiến hơn 100 người tử vong,0,FP,0.6666666666666666
+186a82373c2a0f5df2a5697c53e0aece0ebb92f406963274dbe5b8a7651e478f,test_unseen,saostar,Giải trí - Văn hóa,Oscar 2026 siết chặt an ninh chưa từng có,0,FP,1.0
+cae10c8c9d3872a3a881398f69df2a2d0cbdfcf6fa7ddb7b797c7da49cb5fc31,test_unseen,yan,Giải trí - Văn hóa,Dàn sao “Trùm Sò” chiều fan hết nấc trong cinetour,0,FP,1.0
+4f280b4ae026a20b3ee123300d31d2a6a1824d06f0e21df7c9320439ec11813b,test_unseen,saostar,Kinh tế - Tài chính,Giá xăng dầu hôm nay 15/3: Tăng mạnh dữ dội,0,FP,0.6666666666666666
+6c0389eb713b15d850f653ccfc320e532455fec01456f4b93d49584ba9444e24,test_unseen,saostar,Giải trí - Văn hóa,Thất bại hơn 27 tỷ của Lê Phương,0,FP,1.0
+4d77fbde3e8ccacb1ad82dc56e8ea8ffdd26bf5cebb8be9abd507f5d5c870599,test_unseen,saostar,Giải trí - Văn hóa,Mỹ Tâm đón tin vui với Mai Tài Phến sau 7 năm,1,FN,0.6666666666666667
+83e09c63a850c8ba65aaff96420df7edc1716fd6912cb05aab9069f728ab243a,test_unseen,saostar,Giải trí - Văn hóa,Tiếc cho hạnh phúc của Ngô Kiến Huy,0,FP,1.0
+575d4ed4fa385d6fee69097433aeddb435702a5a58362f19cd0a7acbe5edd5ed,test_unseen,yan,Làm đẹp - Thời trang,BST UNIQLO and JW ANDERSON Xuân/Hè 2026 “tăng nhiệt” trên khắp mạng xã hội,0,FP,0.6666666666666666
+de2c0b35d922f1633919e8dd3e4742a3e65f9c185edf14a41a61e48a441504d8,test_unseen,yan,Giải trí - Văn hóa,NSND Như Quỳnh trải lòng về vai diễn đặc biệt ở tuổi 72,0,FP,0.6666666666666666
+0b545199ae14ecb4b0ba423503aabf1c323df4b5e86bb0222ed92924570f03b1,test_unseen,saostar,Giải trí - Văn hóa,10 phim cổ trang gia đấu cuốn hút nhất màn ảnh Hoa ngữ,1,FN,0.6666666666666667
+39dcb912eec85098bba5d320a8d2a8652567cc98f23758c9d3a47ccb4da0e791,test_unseen,saostar,Giải trí - Văn hóa,10 phim Hoa ngữ chuyển thể được xem nhiều nhất,1,FN,0.6666666666666667
+562df017bdd62f701a73cd46c8d32a9aad9e7d94a287ec003d523fb15fba99fc,test_unseen,saostar,Giải trí - Văn hóa,5 bộ phim đang được xem nhiều nhất trên Netflix tuần này: Trấn Thành góp mặt,1,FN,0.6666666666666667
+b513a87f2a3a1e9a173f1e6b237e502f2dc979d660c35b6e5f56f130e7ad9ee6,test_unseen,yan,Giải trí - Văn hóa,Dương Edward “dát vàng lỗ tai” khán giả với màn hát live tiếng Anh cực đã,0,FP,1.0
+db99a3adca731c009726d6cfc7353f67a62ca808f483ce9eeb6a45713750bc47,test_unseen,vietnamnet,Pháp luật,Danh tính 2 người bị công an mời làm việc liên quan vụ người phụ nữ chặn ô tô nghi do ghen tuông,0,FP,1.0
+20a4ad8a942cb4c62366af47d3186bd3d294dd0646e80bd235300680953c133a,test_unseen,vietnamnet,Sức khỏe,"Chuyển qua 5 bệnh viện từ Lào về, người đàn ông trẻ sống lại từ 1% hy vọng",0,FP,0.6666666666666666
+41a45bafcd8f1cd6a2e239f38afbf5ea47bfd8746ab5a76e7d32049051a9c06c,test_unseen,saostar,Giải trí - Văn hóa,7 phim cổ trang Hoa ngữ sẽ lên sóng nửa cuối năm 2026,1,FN,0.6666666666666667
+96133646523c1698b74eb0c436be2f0f8cf4c60427db4bdc884f27a11f8cad96,test_unseen,vietnamnet,Thời sự - Xã hội,Thiếu nữ 18 tuổi mất liên lạc sau khi rời khỏi nhà cùng người đàn ông,1,FN,1.0
+c3e2233b31eac74f0b896cf1ad8296d5a347e201932f3833d1925063f42a4d0e,test_unseen,saostar,Thời sự - Xã hội,"Nằm cùng con nhỏ, camera phòng ngủ ghi lại cảnh 'ngớ ngẩn' của người mẹ",0,FP,1.0
+0251b5ff7802f9fdc856e456b4abebf4b6393d30bdad19d38dfdca12e56e0487,test_unseen,saostar,Giải trí - Văn hóa,Hạnh phúc mới không ồn ào của Kim Hiền,1,FN,0.6666666666666667
+c08f8644531fcf6595fec4e8bf4fc9f7f48a83807f83e063ae14a5a538b3ce36,test_unseen,saostar,Thời sự - Xã hội,Nét đặc trưng không thể trộn lẫn khi nhắc đến vùng đất sinh ra bà xã Hồ Văn Cường,0,FP,1.0
+33e7e50bb611ee0bc0ae28f0cab3055795d78e266eaa4f30b7cb94c6963e86cd,test_unseen,yan,Giải trí - Văn hóa,"Sau sân khấu “debut” chỉ có 11 khán giả, DUNIVERSE lấp kín sân khấu Thảo Cầm Viên",0,FP,0.6666666666666666
+f5c6d9acd6ee7f9492671d71f176628532f85051214bfe48b469742e1b026a61,test_unseen,saostar,Giải trí - Văn hóa,Phản ứng khán giả khi phim Mỹ Tâm chuẩn bị công chiếu nước ngoài,1,FN,1.0
+4bd2e1a0d724ea3586eb36417674d24a3997b134102d472f87a20bbeccc04270,test_unseen,yan,Giải trí - Văn hóa,"Phương Nam ""Mưa đỏ"" trở lại trong ""Chuyến đi nhớ đời""",0,FP,0.6666666666666666
+71242abed68ad85d343136c6be7827e2652e35403227eb0d4c4f394fe1473cc9,test_unseen,vietnamnet,Kinh tế - Tài chính,"Tỷ phú Trần Đình Long có thêm nghìn tỷ, cổ đông thép đón nhiều tin vui",0,FP,1.0
+c43cd6e6e94336b1b1324753bb7434c53a8bab108ee9017a06bc7d239374fc6e,test_unseen,vietnamnet,Công nghệ - Khoa học,"iPhone 18 Pro Max hứa hẹn 'bước nhảy vọt' camera, trình làng 3 nâng cấp cực đỉnh",0,FP,1.0
+156494a79f992dd0b1c749dbde6a3d81d0ae42b8b29d25e536dcc65ceb20df23,test_unseen,vietnamnet,Sức khỏe,5 loại rau quả gia vị giúp cơ thể dễ chịu hơn trong mùa hè,1,FN,0.6666666666666667
+15f836d1cc82f8ec23330dd7a0b4a61212c60d00ea84483b2af11b86165730ba,test_unseen,saostar,Giải trí - Văn hóa,Tùng Dương đã giữ đúng lời hứa,1,FN,1.0
+b1af427e3493e8aef11d3db04e25438a65271a5dcd7f388a421c598249366b1e,test_unseen,saostar,Giải trí - Văn hóa,Kỳ Duyên bày tỏ với Thiên Ân,0,FP,0.6666666666666666
+9aa82893efa492784405a5efb2ae7f7bb4992d991e8a8bff2a1716786dce5d4f,test_unseen,yan,Giải trí - Văn hóa,“Tinh hà say hi”: Liên quân Dương Domic vượt bế tắc để “happy”,0,FP,0.6666666666666666
+4dddd5f821ac902b1c494b0cafd39581650c865c765c96e8edc865fa914c2e65,test_unseen,yan,Giải trí - Văn hóa,Đại nhạc hội mừng sinh nhật OCB quy tụ dàn sao khủng,1,FN,0.6666666666666667
+c645b8bffbd255dbb942229c31d17c6761b180841027f6b31368de2410d717f9,test_unseen,saostar,Giải trí - Văn hóa,Mừng cho hạnh phúc của Quang Lê và ngọc nữ bolero 35 tuổi ở Mỹ,0,FP,1.0
+181a4d0af6c88b5e494780ada4ba91c585c36b7890eae34b1830424eda038ba1,test_unseen,saostar,Thời sự - Xã hội,"Sau dịp 30/4 - 1/5, người lao động còn 2 kỳ nghỉ lễ hưởng nguyên lương, đó là ngày nào?",0,FP,0.6666666666666666
+390de3b0d9f2673a8d16ea5218326222e5daa4de7ce81ea8e0612773ccd527cf,test_unseen,vietnamnet,Giải trí - Văn hóa,Nhạc trưởng Đồng Quang Vinh kể cuộc điện thoại bất ngờ của nguyên Thủ tướng Phạm Minh Chính,0,FP,1.0
+9f5487749417aad6b14f6decaf89263bf2078129c538ecb71907fab958e0d96c,test_unseen,saostar,Thể thao,Kỳ tích CHDC Congo tiễn Hàn Quốc về nước,0,FP,0.6666666666666666
+34cd9b827707fd308443330a9654318f460dc29da0111505745cf56ba0900f93,test_unseen,vietnamnet,Giáo dục,Nước nào mua vàng nhiều nhất Đông Nam Á?,0,FP,1.0
+3d05ef9210f82549006501d1f0f2e1c230a5e0c3c4b1c468d7abb20dae681bd2,test_unseen,yan,Giải trí - Văn hóa,"""Anh trai vượt ngàn chông gai 2026"": ""Giáo sư Xoay"" góp tên trong danh sách",0,FP,1.0
+8fa31ceb7632136cedd9ad90ab8eb61d9dd0bf89fa0b1b8f157d86d9b5ff33b2,test_unseen,saostar,Giải trí - Văn hóa,Lý Nhất Đồng gây tranh cãi trong Vân Tú Hành,1,FN,0.6666666666666667
+54fc07907f73df84a48c73d85f8a595541dfebee20faae03d8cc4bec25714a8c,test_unseen,saostar,Giải trí - Văn hóa,Hồng Vân phản ứng về cuộc sống của Hồng Đào,1,FN,0.6666666666666667
+212137076dd6f0dfcec387381e8f83488cb5642cbd113fe732f3a11b09bcda7c,test_unseen,yan,Khác,"“Phiên live của tổng tài” 22.3: hứa hẹn chiêu đãi đại tiệc visual, deal ngon ngập tràn",0,FP,0.6666666666666666
+d23d5ade75d3fa8e80ab9f90d819009cf297043e30f2e06c138cacaa3b27fba2,test_unseen,saostar,Giải trí - Văn hóa,Triệu Lệ Dĩnh xuất hiện với vẻ đẹp hoài cổ khiến fan trầm trồ,0,FP,1.0
+2a5a807412b6fadf9764b635a2bd82df164ee173244ebc35cf14053a766fb9e4,test_unseen,saostar,Giải trí - Văn hóa,Phim của Tom Holland báo hiệu doanh thu mở màn bùng nổ nhất lịch sử,0,FP,0.6666666666666666
+4fd95ae77653361272f8e8e2aa534f909860731eb9aeddfe362c7eb274779004,test_unseen,yan,Khác,"Anh trai CongB “đốt cháy” sự kiện COCOLUX x 3CE, hàng trăm gen z tham gia trải nghiệm",0,FP,1.0
+24982654d956109c7b2eac59aa7e262a04113ec2dc0e039bc295d46757b6f665,test_unseen,nhandan,Thể thao,"Liverpool thoát thua, Elversberg tạo địa chấn, Juventus và Atletico Madrid thắng trận",0,FP,0.6666666666666666
+325356234e01904d77b84704d861119f2610748ea3225b3b427f2758e1412e71,test_unseen,saostar,Giải trí - Văn hóa,Quyết định dừng lại của Lê Phương gây tiếc nuối,0,FP,1.0
+e6509fb2c8df17f6d3a6cfdf9c22faab2d407e70c41293750aaaaafec95e8890,test_unseen,yan,Khác,"Cuối tuần xem livestream, nắm ngay bí kíp săn deal món ngon siêu hời cùng ShopeeFood",0,FP,1.0
+eeb5d0c634700f842eebf9cc566fe390f8305ffdca18582723855aeba47296c0,test_unseen,saostar,Giải trí - Văn hóa,Tạm dừng lại với Hoài Lâm sau số tiền 126 tỷ đồng,1,FN,0.6666666666666667
+1ae5b94e01d0dba519d031d594515d095180542c11142f698ed22bfe9486b4f1,test_unseen,vietnamnet,Giải trí - Văn hóa,"NSND Thanh Lam nhắn nhủ chồng bác sĩ, hoa hậu Ý Nhi đón tuổi 24 cùng bạn trai",1,FN,1.0
+1fd1d47fc836462329837b30e46018aaf1ef48d433bd87f9e5c4835236e02aa8,test_unseen,yan,Giải trí - Văn hóa,Trấn Thành hé lộ mâu thuẫn của các nhân vật trong trailer “Thỏ ơi”,0,FP,1.0
+3c8dab0d53c1b16b90b9e582f853b22944caf24dd561519d59253ccda2adc698,test_unseen,vietnamnet,Kinh tế - Tài chính,"Giá vàng tăng dựng đứng, sắp lập đỉnh mới hay lại lao dốc?",0,FP,1.0
+f28d65c1627d63a3c7dff7fb9d43950079ae2bb10582acbdb1960a140daecb04,test_unseen,saostar,Giải trí - Văn hóa,10 bộ phim Hoa ngữ mới ra mắt gần đây đáng xem nhất,1,FN,0.6666666666666667
+c2714099849342bf771dd26b9c6ff71e84cd0567af7cc46cfda9acf72cd12034,test_unseen,saostar,Giải trí - Văn hóa,Kết quả dự đoán đáng tiếc cho Bảo Ngọc ở Miss World,0,FP,0.6666666666666666
+ecebd6261afc0119bab3e4394f930267f50ab3d3cab166a760ebd6ee3614335a,test_unseen,vietnamnet,Thời sự - Xã hội,"Bản tin cuối ngày 2/10: 'Ăn trái cấm' với bạn gái 12 tuổi, thanh niên bị tạm giữ",0,FP,0.6666666666666666
+64500ba38699a5447a7e5afdafc93c8f8c1187ad7b5192b97a15ff154d068eca,test_unseen,yan,Giải trí - Văn hóa,"Xtalk mùa 2 cùng sinh viên thảo luận chủ đề: ""Điều gì đứng sau một nghệ sĩ thành công?""",0,FP,1.0
+f0a8998bc63f30fdb1898fc5507c4404075472d19b72c26496702fe24333ab7f,test_unseen,saostar,Giải trí - Văn hóa,Tuấn Hưng 'nói lời giã từ',0,FP,1.0
+d0724d4c15e27a00e07e204ae604c82198c8e9337f3aa87bdaf5c54255dc519b,test_unseen,saostar,Thể thao,U23 Việt Nam làm rung chuyển bóng đá châu Á,0,FP,1.0
+147a9aca2fc0c12047c55743b59f8078e35fa0346c00372d8a575c3284b48727,test_unseen,saostar,Giải trí - Văn hóa,"Cựu thành viên BIGBANG xuất hiện tại Việt Nam, ngoại hình khác lạ sau thời gian dài vắng bóng",0,FP,0.6666666666666666
+a1de07763d3a5301463348347c1edbd4eb20665c541bc7c056595965b84a7b46,test_unseen,vietnamnet,Thể thao,Real Madrid: Bóng ma thất bại và bí ẩn Mbappe,0,FP,1.0
+b9e06acf41d78d0fa870f60a40108cccf5b60eab2d59f965c3bc545edde42321,test_unseen,saostar,Thế giới,"Mẹ chồng quá gần gũi con trai, con dâu cương quyết ly hôn",1,FN,1.0
+be99217bbbd0888206cd482d96f05625d2cbf88cb4372b881e651732fa80cb62,test_unseen,vietnamnet,Sức khỏe,Thời điểm tốt nhất để uống dầu cá,1,FN,0.6666666666666667
+afc431e59cee478c6be975da5d3b47660e2eb7a1333c64a8aeed224c3f5eeba4,test_unseen,saostar,Giải trí - Văn hóa,'Án Mạng Karaoke' lập thành tích bất ngờ,0,FP,1.0
+0c225c98237fbbcc754ff61999da9182f60ea97b2b8c9dd1301260ee03d918d7,test_unseen,saostar,Du lịch - Ẩm thực,"Về quê Phương Oanh, khám phá những ngôi nhà cổ ít người biết",0,FP,1.0
+e73623046f02e5ce96ebf67c10b18c0103800e3fdd11b74d2a1402a1f6af5209,test_unseen,saostar,Giải trí - Văn hóa,NSND Trung Anh tức giận vì con gái bỏ học,1,FN,1.0
+b8d922bae6ebc8c9256e79839b8fc374a0e6385e7d133cfd7722682cbf299556,test_unseen,saostar,Thời sự - Xã hội,Mẹ chồng tổ chức đám cưới cho con dâu tìm hạnh phúc mới,1,FN,1.0
+bd827a1aec3f176a5f1f01391bea0bc51c202e48dd1eb15a74694471293d4819,test_unseen,saostar,Thể thao,Tiếc cho kết thúc của HLV Park Hang Seo ở Thái Lan,0,FP,0.6666666666666666
+062308e3e2ce984ec1077147aeac0504728272de94428de92cc00d05ab8fb07d,test_unseen,yan,Giải trí - Văn hóa,Vũ Thảo My gây ấn tượng với hình ảnh mới trong MV “Gã săn mồi”,1,FN,1.0
+8102df0f468a89d82e5dda4f0eb5978d2e21d9d52f1c3ba295a715bbb094dc65,test_unseen,yan,Giải trí - Văn hóa,Quốc Trường - Tiểu Vy đầy toan tính trong phim “Ốc mượn hồn”,1,FN,1.0
+bed851d599ed8bb2eb2b266893a89ac8312a436a66b456a33e6459126ad61197,test_unseen,vietnamnet,Xe,Có nên mua bạt phủ kín bảo vệ xe khi mùa nắng nóng sắp tới?,1,FN,0.6666666666666667
+3b8c70bef0dc3e85c6068b887026413374140c6d0cb8764e991eeb55625aab94,test_unseen,saostar,Giải trí - Văn hóa,Top 5 phim điện ảnh Trung Quốc đang chiếu có doanh thu cao,1,FN,0.6666666666666667
+495dad870b339398bcc3a3cb67ad5ab4aea1e74be9274c674c8e1abb7bd6aa80,test_unseen,saostar,Giải trí - Văn hóa,Thêm một bộ phim tham gia đường đua phim Tết 2026,1,FN,0.6666666666666667
+36480d1e80e2c305e77dc358575d04f8ed09e346c0977a60ffeee82bd6523849,test_unseen,vietnamnet,Sức khỏe,"Loại trà có tác dụng chống viêm, giảm mỡ máu",0,FP,0.6666666666666666
+740d1201da799dd0b4164db535ebec27bcedf02983f43eb71315f2ccb161ecd8,test_unseen,saostar,Giải trí - Văn hóa,Những diễn viên có tầm ảnh hưởng nhất làng giải trí Hoa ngữ,1,FN,0.6666666666666667
+5dbd0769c23eb5f3ae5bab10f5d8b2f5570249a28e103c2235045e1f3b5e9107,test_unseen,saostar,Giải trí - Văn hóa,Phim Trương Lăng Hách lép vế trước Tống Uy Long trên Douban,1,FN,0.6666666666666667
+65406cddab78e6f931d22734bc30a4fa1d77f534427bfff60d4aab88f8d3ba9c,test_unseen,nhandan,Giải trí - Văn hóa,3 triệu đồng,1,FN,1.0
+83060228131da09207a3f570f6738a6400cdd9aa9cef1ead8eab8a951a3bdf7c,test_unseen,vietnamnet,Giáo dục,"Nữ sinh mồ côi đoạt 2 giải học sinh giỏi quốc gia, đau đáu nỗi lo ngày nhập học",1,FN,1.0
+e4167e4da2701d142a60dcd40aa0bce000d3a4b99f2b53d589b5c6fd117a7500,test_unseen,yan,Giải trí - Văn hóa,"Concert “Anh trai say Hi” 2024 đêm 9 “cháy vé”, sức hút còn vẹn nguyên",1,FN,0.6666666666666667
+cbb781a08837cd9aba2d4b559730d1be9cc915df4da9b78069edaddb0438b531,test_unseen,saostar,Giải trí - Văn hóa,Taeyang (BIGBANG) chia sẻ chuyện hậu trường về màn trình diễn gây tiếng vang tại Coachella,0,FP,1.0
+17168c2bf06926f1f396d31ac349d260e8c90d02a2af42f585f7d56a2621a28d,test_unseen,vietnamnet,Thể thao,Dự đoán bóng đá Maroc vs Haiti: Chia tay với kỷ lục buồn,0,FP,0.6666666666666666
+356a748958b7726d32131bfb9aec2121c9c758cd80f87be1764457b88e691a68,test_unseen,vietnamnet,Công nghệ - Khoa học,iPhone gập đang truyền cảm hứng cho các hãng smartphone lớn khác?,0,FP,1.0
+a50c4933407f2df36a23414749b455dfb82b7ca6b38b51e67940a0ca6f88bb18,test_unseen,vietnamnet,Giải trí - Văn hóa,"Nữ diễn viên 23 tuổi hoảng loạn vì bị người đàn ông quấy rối, dồn vào góc tường",0,FP,1.0

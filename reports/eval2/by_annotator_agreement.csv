@@ -1,0 +1,37 @@
+family,model,split,annotators,n,error_rate,macro_f1
+bigru,BiGRU,test_seen,agreed,754.0,0.14942528735632185,0.8397906445852991
+bigru,BiGRU,test_seen,disputed,244.0,0.39344262295081966,0.6064118386421319
+bigru,BiGRU,test_unseen,agreed,954.0,0.12299091544374563,0.7762206962481001
+bigru,BiGRU,test_unseen,disputed,240.0,0.3902777777777778,0.5819461365821813
+bilstm,BiLSTM,test_seen,agreed,754.0,0.14412024756852343,0.8510235729022823
+bilstm,BiLSTM,test_seen,disputed,244.0,0.3469945355191257,0.6240050025041386
+bilstm,BiLSTM,test_unseen,agreed,954.0,0.15443745632424877,0.7684652902339703
+bilstm,BiLSTM,test_unseen,disputed,240.0,0.37222222222222223,0.6274499448747543
+linearsvm,Linear SVM,test_seen,agreed,754.0,0.16976127320954906,0.8238124794625579
+linearsvm,Linear SVM,test_seen,disputed,244.0,0.38524590163934425,0.6005572971090213
+linearsvm,Linear SVM,test_unseen,agreed,954.0,0.17714884696016772,0.7125250742196902
+linearsvm,Linear SVM,test_unseen,disputed,240.0,0.36666666666666664,0.630226206316969
+logisticregression,Logistic Regression,test_seen,agreed,754.0,0.14721485411140584,0.8482030633620807
+logisticregression,Logistic Regression,test_seen,disputed,244.0,0.36885245901639346,0.621978929973146
+logisticregression,Logistic Regression,test_unseen,agreed,954.0,0.18448637316561844,0.7185255718203702
+logisticregression,Logistic Regression,test_unseen,disputed,240.0,0.39166666666666666,0.6065848214285714
+phobertlarge,PhoBERT-large,test_seen,agreed,754.0,0.1229000884173298,0.8727781820036727
+phobertlarge,PhoBERT-large,test_seen,disputed,244.0,0.32923497267759566,0.6520671916663009
+phobertlarge,PhoBERT-large,test_unseen,agreed,954.0,0.09818308874912647,0.834131081226475
+phobertlarge,PhoBERT-large,test_unseen,disputed,240.0,0.35000000000000003,0.6430332342780208
+randomforest,Random Forest,test_seen,agreed,754.0,0.16976127320954906,0.8239962651727357
+randomforest,Random Forest,test_seen,disputed,244.0,0.3975409836065574,0.5909083052458733
+randomforest,Random Forest,test_unseen,agreed,954.0,0.16561844863731656,0.7259996073555396
+randomforest,Random Forest,test_unseen,disputed,240.0,0.42916666666666664,0.5521658001050743
+textcnn,TextCNN,test_seen,agreed,754.0,0.1312997347480106,0.8638013235608055
+textcnn,TextCNN,test_seen,disputed,244.0,0.36475409836065575,0.6157208331121374
+textcnn,TextCNN,test_unseen,agreed,954.0,0.1509433962264151,0.765255905511811
+textcnn,TextCNN,test_unseen,disputed,240.0,0.35833333333333334,0.6400669642857143
+xgboost,XGBoost,test_seen,agreed,754.0,0.15915119363395225,0.8344712520032491
+xgboost,XGBoost,test_seen,disputed,244.0,0.4016393442622951,0.5821917808219178
+xgboost,XGBoost,test_unseen,agreed,954.0,0.1761006289308176,0.7217654574745848
+xgboost,XGBoost,test_unseen,disputed,240.0,0.44166666666666665,0.5530883282973789
+xlmrlarge,XLM-R-large,test_seen,agreed,754.0,0.12113174182139698,0.8749352324060075
+xlmrlarge,XLM-R-large,test_seen,disputed,244.0,0.35792349726775957,0.6204462194756447
+xlmrlarge,XLM-R-large,test_unseen,agreed,954.0,0.1111111111111111,0.8210278314857294
+xlmrlarge,XLM-R-large,test_unseen,disputed,240.0,0.33194444444444443,0.6667000154855961
