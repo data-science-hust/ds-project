@@ -1,0 +1,671 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% --- Vietnamese support: works with pdfLaTeX and with XeLaTeX/LuaLaTeX ---
+\usepackage{placeins}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1,T5]{fontenc}            % T5 (loaded last) = default encoding, Vietnamese diacritics
+  \usepackage[vietnamese,english]{babel} % main language: English
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}          % Times clone with full Vietnamese glyphs
+  \usepackage[english]{babel}
+  \babelprovide[import]{vietnamese}
+\fi
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{adjustbox} % shrinks a table to the column/page width only if it would overflow
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Figures live in figures/ next to this file; a box is shown if one is missing
+\newcommand{\figfile}[2]{%
+  \IfFileExists{figures/#1}{\includegraphics[width=#2]{figures/#1}}{%
+  \fbox{\parbox[c][3cm][c]{0.9\linewidth}{\centering\small Missing figure: \texttt{\detokenize{#1}}}}}}
+\begin{document}
+
+\title{From Crawling to Classification: A Data Science Pipeline for Vietnamese Clickbait Detection}
+
+%{
+\author{
+\IEEEauthorblockN{Vũ Đỗ Minh Thảo\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{202416752\\thao.vdm2416752@sis.hust.edu.vn}
+\and
+\IEEEauthorblockN{Vũ Bảo Đức\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{202416676\\duc.vb2416676@sis.hust.edu.vn}
+\and
+\IEEEauthorblockN{Nghiêm Thục Uyên\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{202416764\\uyen.nt2416764@sis.hust.edu.vn}
+\and
+\IEEEauthorblockN{Nguyễn Minh Anh\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{202416654\\anh.nm2416654@sis.hust.edu.vn}
+\and
+\IEEEauthorblockN{Vũ Đức Duy\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{202416686\\duy.vd2416686@gmail.com}
+\and
+\IEEEauthorblockN{Nguyễn Ngọc Quý\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{202416742\\quy.nn2416742@sis.hust.edu.vn}
+\and
+\IEEEauthorblockN{Bùi Nguyễn Hải Minh\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{202416724\\minh.bnh2416724@sis.hust.edu.vn}
+\and
+\IEEEauthorblockN{Nguyễn Hoàng Quân\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{202416736\\quan.nh2416736@sis.hust.edu.vn}
+\and
+\IEEEauthorblockN{Vũ Văn Đông\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{202416674\\dong.vv2416674@sis.hust.edu.vn}
+\and
+\IEEEauthorblockN{Supervisor---Dr. Nguyễn Đức Anh\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{ClassID 176 080\\anh.nguyenduc@hust.edu.vn}
+\and
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{School of Information and Communication Technology, Hanoi University of Science and Technology}, Hanoi, Vietnam \\}
+}
+%}
+\maketitle
+
+\begin{abstract}
+Clickbait headlines hide or exaggerate information to attract clicks, but labeled Vietnamese data for detecting them is scarce. We build a corpus of 23,600 headlines from 12 Vietnamese outlets, 9,976 of them double-annotated by humans; the remaining training headlines are labeled by an open-weight LLM selected among 16 configurations. The best LLM configuration reaches a macro-F1 of 0.79 against human labels, close to inter-annotator agreement, but misses about 30\% of clickbait. We train four classical and five neural classifiers and test them on \emph{seen outlets} (the eight training outlets) and on \emph{unseen outlets} (four held-out outlets). PhoBERT-large and XLM-R-large perform best (macro-F1 0.82--0.83 on seen outlets, 0.79 on unseen outlets), while the best classical model drops from 0.80 to 0.71 on unseen outlets. Correcting the LLM labels improves every model by up to 8 points, and for neural models 6,400 corrected labels match or beat 20,000 mixed ones: PhoBERT-large reaches 0.85 on seen outlets and 0.82 on unseen outlets.
+\end{abstract}
+
+\begin{IEEEkeywords}
+clickbait detection, Vietnamese news, LLM-assisted annotation, label noise, cross-outlet generalization
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+News outlets compete for clicks, and one way to win them is a headline that hides what happened, such as \textit{``Danh tính người chiến thắng khiến ai cũng bất ngờ''} (``The winner's identity surprises everyone''). Editors and researchers need tools that flag such headlines, but building one for Vietnamese news faces three problems:
+\begin{itemize}
+\item \textbf{Scarce labels.} Clickbait is partly subjective, so reliable labels need several annotators per headline; the public ViClickbait-2025 dataset has only 3,414 headlines~\cite{viclickbait}.
+\item \textbf{Unverified LLM labels.} LLMs label text cheaply, but how well their clickbait labels agree with humans on Vietnamese news is unknown.
+\item \textbf{Outlet shortcut.} Clickbait is concentrated in certain outlets and topics, so a classifier can learn an outlet's style instead of the wording; testing only on the training outlets hides this.
+\end{itemize}
+We therefore ask two research questions. \textbf{RQ1:} how closely do LLM clickbait labels agree with human labels, and how do the model, its reasoning mode and the input context affect this? \textbf{RQ2:} how well do classifiers trained on LLM labels, partly corrected by humans, perform on seen outlets and on unseen outlets, and how much does human correction help? Our contributions are:
+\begin{itemize}
+\item a corpus of 23,600 headlines from 12 outlets, with 9,976 outlet-blind, double-annotated labels and four outlets held out as unseen outlets for testing;
+\item an audit of 16 LLM labeling configurations against human labels;
+\item a comparison of nine classifiers on seen outlets and on unseen outlets, with an ablation that corrects 0--100\% of the LLM labeling errors.
+\end{itemize}
+
+% =====================================================================
+\section{Related Work}
+\textbf{Data sources.} English clickbait corpora come from tweets and news headlines. Potthast et al.~\cite{potthast2016} labeled 2,992 tweets from 20 publishers, and the Webis Clickbait Corpus 2017~\cite{potthast2018} scaled this to 38,517 tweets from 27 publishers with five annotators each. Chakraborty et al.~\cite{chakraborty2016} took clickbait from BuzzFeed and Upworthy and non-clickbait from Wikinews, so their labels may partly encode the source.
+
+\textbf{Methods.} Early detectors used hand-crafted features: a random forest on 215 post, page and metadata features reached an AUROC of 0.79~\cite{potthast2016}, and structural, lexical and n-gram features gave 93\% accuracy~\cite{chakraborty2016}; informativeness and style features remain competitive with LLM prompting~\cite{michaluk2026}. Neural methods learn the representation from text: bidirectional RNNs with word and character embeddings~\cite{anand2017}, a self-attentive BiGRU that won the Clickbait Challenge 2017~\cite{zhou2017}, and convolutional networks over word embeddings~\cite{kim2014}. We cover both lines.
+
+\textbf{Vietnamese clickbait.} ViClickbait-2025~\cite{viclickbait} has 3,414 headlines from eight platforms labeled by three annotators ($\kappa = 0.82$), who could read the lead paragraph and were guided by each source's editorial patterns. Dai et al.~\cite{dai2026} benchmark conventional, deep and LLM-based models and find transformers best. Vietnamese words often span several syllables, so PhoBERT~\cite{phobert} and PhoW2V~\cite{phow2v} expect word-segmented input, whereas the multilingual XLM-R~\cite{conneau2020} reads raw syllables. To our knowledge, no Vietnamese study tests transfer to outlets unseen in training.
+
+\textbf{LLM-assisted annotation.} ChatGPT outperforms crowd workers on several annotation tasks~\cite{gilardi2023}, and classifiers trained on GPT-4 labels match those trained on human labels across 14 English tasks~\cite{pangakis2024}. However, no open LLM is best across tasks~\cite{alizadeh2025}, and for clickbait LLMs do not surpass fine-tuned models~\cite{wang2023}.
+
+\textbf{Our position.} We validate LLM labels against human labels before training on them, annotate without showing the outlet, and hold out whole outlets to measure transfer.
+
+% =====================================================================
+\section{Data Preparation}\label{sec:dataprep}
+\subsection{Collection and Cleaning}\label{sec:data}
+\textbf{Sources.} We crawled 12 Vietnamese outlets. Eight \emph{seen} outlets (aFamily, 2Sao, Eva, Kênh14, CafeF, Thanh Niên, Tuổi Trẻ, Dân Trí), mixing entertainment sites and mainstream newspapers, supply the training, development and seen-outlet test data. Four \emph{unseen} outlets (SAOstar, YAN, VietNamNet, Nhân Dân) are held out and used only for testing. Both groups mix entertainment sites and mainstream newspapers, so only the outlet changes, not the genre: the held-out test measures transfer to new outlets.
+
+\textbf{Crawling.} (i) \emph{URL discovery:} we read each outlet's XML sitemaps (for YAN, which has no working sitemap, its category pages and ``load more'' endpoint), giving 2.2 million article URLs. (ii) \emph{Fetching:} URLs are shuffled and downloaded politely (one request per outlet at a time, at least 1\,s apart, \texttt{robots.txt} respected) until each outlet fills its quota of articles published between 1 January and 21 October 2026: 3,500 per seen outlet and 500 per unseen outlet. (iii) \emph{Extraction:} per-outlet CSS selectors extract the headline and the sapo (lead paragraph); the category and publication time come from the page metadata. Only these fields and the URL are stored. Of 39,798 requested pages, 33,562 had a headline, giving a raw corpus of 30,000 articles (98.2\% with a sapo).
+
+\textbf{Cleaning.} Headline wording is never rewritten: we only apply Unicode NFC and whitespace normalization, and map the 647 raw categories to 16 shared groups. We removed 223 invalid records (159 Eva articles without a sapo and 64 non-news pages such as lottery results) and 343 near-duplicates (character 3-gram Jaccard similarity $\ge 0.7$ across outlets or $\ge 0.9$ within an outlet, published at most seven days apart, no conflicting numbers), mostly the same story published by several outlets. Duplicate groups are kept in a single partition so that no headline leaks between training and test. Table~\ref{tab:funnel} summarizes the funnel.
+
+\begin{table}[t]
+\caption{Data funnel, from discovered URLs to the final partitions.}
+\label{tab:funnel}
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lr}
+\hline
+Stage & Records \\
+\hline
+Article URLs in sitemaps and feeds & 2,215,370 \\
+Pages requested & 39,798 \\
+Pages with a headline & 33,562 \\
+Raw corpus (within date range and quota) & 30,000 \\
+Valid after record-level checks & 29,777 \\
+After near-duplicate removal & 29,434 \\
+Sampled into the partitions (Table~\ref{tab:splits}) & 23,600 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Annotation}\label{sec:human}\label{sec:llm}
+\textbf{Human labels.} Nine group members annotated 10,000 headlines: the training subset, the development set and both test sets. Annotators saw only the headline and its category, never the outlet, URL, partition or LLM output, so that labels reflect wording rather than outlet reputation. Each headline was labeled independently by two annotators following the definition in Section~\ref{sec:problem} and a written guideline; disagreements were resolved by a third annotator. The development set was annotated first, so that the LLM configuration could be selected before the training set was labeled. After dropping 24 unusable headlines (e.g., truncated titles), 9,976 human labels remain. Before adjudication, annotators agreed on 77.7\% of development headlines ($\kappa = 0.55$) and 76.5\% of the rest ($\kappa = 0.50$), and individual annotators' clickbait rates ranged from 21\% to 59\%. The adjudicated labels are thus a careful reference, not an error-free ground truth.
+
+\textbf{LLM labels.} The other 13,600 training headlines are labeled by an open-weight LLM. (ViClickbait-2025 could not simply be added: it is small, and its labels use the lead paragraph and source patterns, whereas ours judge the headline wording.) We tested Gemma 4 26B-A4B and Qwen 3.8 27B, each with reasoning (``thinking'') on and off, and four inputs: headline only (T), headline + category (TC), headline + sapo (TS) and headline + sapo + category (TSC), i.e., 16 conditions on the 1,400 development headlines. The prompt uses the same clickbait definition as the human guideline (Appendix~\ref{sec:prompts}) and asks for a JSON answer with the label, the applicable criteria and evidence spans quoted from the input; the current procedure retries invalid answers up to five
+times after the initial call (at most six calls in total) (6 of 22,400 remained unusable). The best condition (Section~\ref{sec:llmquality}), Gemma without thinking on TSC, labeled all 20,000 training headlines (37.3\% clickbait). On the 6,400-headline human subset, the human labels then replaced the LLM labels, changing 1,325 of them (20.7\%; 828 to clickbait, 497 to non-clickbait). The final training set has 39.0\% clickbait.
+
+\subsection{Exploratory Data Analysis}\label{sec:eda}
+The analysis uses the 9,976 human-labeled headlines, and each finding fixed a later design decision.
+
+\textbf{Outlet and topic.} Clickbait is unevenly spread: prevalence ranges from 70\% (aFamily) to 16\% (Dân Trí) and 2\% (Nhân Dân), and from 97\% (horoscopes) to 10\% (legal news) (Fig.~\ref{fig:prevalence}). A model could therefore learn the outlet instead of the wording, so we hide the outlet from annotators, hold out whole outlets for testing, and use macro-F1 as the main metric.
+
+\begin{figure*}[t]
+\centering
+\figfile{fig11_eda_prevalence.png}{\textwidth}
+\caption{Clickbait prevalence in human labels by outlet (left; green: seen outlets, orange: unseen outlets) and by category (right).}
+\label{fig:prevalence}
+\end{figure*}
+
+\textbf{Length.} Clickbait headlines are longer, 18.6 against 15.3 syllables on average (Mann--Whitney $U$ test, $p < 10^{-190}$), with a second peak at 22--25 syllables caused by teaser clauses such as \textit{``\dots khiến ai cũng\dots''} (``\dots makes everyone\dots'') (Fig.~\ref{fig:length}). Length thus enters the stylometric features, and a maximum of 30 word tokens keeps 99\% of headlines intact for the neural models.
+
+\begin{figure}[t]
+\centering
+\figfile{fig12_eda_length.png}{\columnwidth}
+\caption{Headline length by human label, in syllables (left) and characters (right).}
+\label{fig:length}
+\end{figure}
+
+\textbf{Surface cues.} Forward-pointing demonstratives (\textit{này, đó, ấy}) appear in 8.6\% of clickbait against 0.8\% of other headlines, and question marks in 16.1\% against 3.5\%, while digits and colons are only weak cues (Fig.~\ref{fig:cues}). Punctuation and case therefore carry signal and are kept, but no single cue decides the label, so a learned model is needed rather than fixed rules.
+
+\begin{figure}[t]
+\centering
+\figfile{fig13_eda_cues.png}{\columnwidth}
+\caption{Share of headlines containing each surface cue, by human label.}
+\label{fig:cues}
+\end{figure}
+
+\textbf{Distinctive words.} The weighted log-odds ratio with an informative Dirichlet prior~\cite{monroe2008} shows clickbait marked by narrative function words (\textit{này, là, khiến, không, mà, tôi}) and horoscope terms (\textit{con giáp}), and informative headlines by places, institutions and amounts (\textit{tại, Hà Nội, TP HCM, công an, đồng}) (Fig.~\ref{fig:logodds}). We therefore keep stop words and combine word and character n-grams. Topical words such as \textit{con giáp} also show that part of the signal is topic, which the unseen-outlet test exposes.
+
+\begin{figure}[t]
+\centering
+\figfile{fig14_eda_logodds.png}{\columnwidth}
+\caption{Most class-distinctive syllable n-grams (weighted log-odds $z$-scores; right: clickbait, left: non-clickbait).}
+\label{fig:logodds}
+\end{figure}
+
+\subsection{Preprocessing}\label{sec:prep}
+\textbf{Shared normalization.} Following the EDA, headlines are changed as little as possible: we apply Unicode NFC, remove invisible characters and collapse whitespace, but keep case, punctuation, diacritics and stop words. Table~\ref{tab:inputs} summarizes the input of each model family.
+
+\textbf{Classical branch.} Each headline becomes a 35,025-dimensional vector: TF-IDF word uni- and bigrams (15,000 features, minimum document frequency 2) and character 2--5-grams (20,000, minimum document frequency 3) with sublinear term frequency, plus 25 standardized stylometric features adapted from~\cite{michaluk2026} (length, punctuation, reader address, lexical diversity, readability, headline--sapo similarity). Character n-grams capture sub-syllable and punctuation patterns without word segmentation. The most discriminative stylometric features are readability and length (Flesch--Kincaid grade level, Cohen's $d = 0.66$; word count, $d = 0.65$), ``bait'' punctuation such as \textit{?} and \textit{!} ($d = 0.59$) and low headline--sapo similarity ($d = -0.51$), consistent with withholding information. Vocabularies and scalers are fitted on the training set only.
+
+\textbf{Neural branch.} Because Vietnamese words often span several syllables (\textit{Hà Nội}), we (i) normalize tone marks to the pretraining convention (e.g., \textit{hóa}~$\to$~\textit{hoá}); (ii) word-segment headlines (\textit{Hà\_Nội}) with PyVi for BiLSTM, BiGRU and TextCNN, and with RDRSegmenter~\cite{rdrsegmenter} followed by PhoBERT's BPE for PhoBERT; (iii) build an 11,483-token vocabulary from training tokens that occur at least twice (3.3\% of training tokens become \texttt{<unk>}); and (iv) pad or truncate to the 99th percentile of training and development lengths: 30 tokens for BiLSTM, BiGRU and TextCNN (0.7\% of training headlines truncated), and 32 BPE tokens for PhoBERT. PhoW2V covers 98.6\% of the vocabulary (averaging syllable vectors for compounds). XLM-R-large skips (i)--(iv) and tokenizes the raw headline with SentencePiece. The \texttt{<unk>} rate already reveals the outlet shift: 3.3\% on training, 5.1\% on the seen-outlet test and 9.0\% on the unseen-outlet test.
+
+\begin{table}[t]
+\caption{Input representation of each model family.}
+\label{tab:inputs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{p{1.45cm}p{1.75cm}p{2.95cm}r}
+\hline
+Models & Tokenization & Representation & Length \\
+\hline
+LR, SVM, RF, XGBoost & word and character n-grams & TF-IDF (35,000) + 25 stylometric features & -- \\
+BiLSTM, TextCNN & PyVi words & PhoW2V 300-d, fine-tuned & 30 \\
+BiGRU & PyVi words & 300-d, learned from scratch & 30 \\
+PhoBERT-large & RDRSegmenter + BPE & pretrained PhoBERT encoder & 32 \\
+XLM-R-large & SentencePiece, no segmentation & pretrained XLM-R encoder & 64 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Final Statistics}\label{sec:final}
+Sampling stratified by outlet and category selects 23,600 records (Table~\ref{tab:splits}). Each seen outlet contributes 2,500 training headlines (800 of them human-annotated), 175 development and 125 test headlines; each unseen outlet contributes 300 test headlines. Clickbait makes up 42--47\% of the seen-outlet partitions but only 21.5\% of the unseen-outlet test.
+
+\begin{table}[t]
+\caption{Final partitions. Clickbait rate is computed on human labels, except for the full training set, whose labels combine LLM and human labels (Section~\ref{sec:llm}).}
+\label{tab:splits}
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcrrr}
+\hline
+Partition & Outlets & Records & Human labels & Clickbait \\
+\hline
+Train & 8 & 20,000 & -- & 39.0\% \\
+\quad human subset $S$ & 8 & 6,400 & 6,389 & 42.5\% \\
+Development & 8 & 1,400 & 1,395 & 46.5\% \\
+Test, seen outlets & 8 & 1,000 & 998 & 42.7\% \\
+Test, unseen outlets & 4 & 1,200 & 1,194 & 21.5\% \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+% =====================================================================
+\section{Problem Formulation}\label{sec:problem}
+\textbf{Input and output.} Given a Vietnamese headline $h = (w_1, \dots, w_n)$, predict $y \in \{0, 1\}$, where $y = 1$ (clickbait) if the wording withholds key information to create a curiosity gap, uses sensational framing in place of information, or makes an exaggerated engagement promise. Questions, lists or emotional words alone are not sufficient. Classifiers see only the headline (the sapo enters only through one stylometric feature); the sapo $s$ and category $c$ are otherwise used only by the LLM annotator.
+
+\textbf{Training labels.} Let $\mathcal{D} = \{h_i\}_{i=1}^{N}$ be the training headlines ($N = 20{,}000$) and $S \subset \mathcal{D}$ the human-annotated subset ($|S| = 6{,}400$). Each headline has an LLM label $y_i^{\mathrm{L}}$, and headlines in $S$ also have a human label $y_i^{\mathrm{H}}$. The training label is
+\begin{equation}
+\tilde{y}_i =
+\begin{cases}
+y_i^{\mathrm{H}} & \text{if } h_i \in S,\\
+y_i^{\mathrm{L}} & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+\textbf{Classifier and evaluation.} A model $f_\theta$ outputs a score $p_i = f_\theta(h_i) \in [0,1]$ and predicts $\hat{y}_i = \mathbf{1}[p_i \ge \tau]$, with the threshold $\tau$ tuned on the development set. It is evaluated on a \emph{seen-outlet} test set $T_{\text{seen-outlet}}$ (training outlets) and an \emph{unseen-outlet} test set $T_{\text{unseen-outlet}}$ (outlets never used in training or model selection). Because clickbait prevalence differs between them, the primary metric is
+\begin{equation}
+\text{Macro-F1} = \tfrac{1}{2}\left(\text{F1}_0 + \text{F1}_1\right).
+\end{equation}
+
+\textbf{Correction ablation.} Let $E = \{h_i \in S : y_i^{\mathrm{L}} \neq y_i^{\mathrm{H}}\}$ be the LLM errors on the subset ($|E| = 1{,}325$). For a correction level $\rho \in \{0, 0.25, 0.5, 0.75, 1\}$ and a random order of $E$, the first $k_\rho = \mathrm{round}(\rho\,|E|)$ errors take their human label and all other headlines in $S$ keep their LLM label. Training on $S$ at each level isolates the value of human correction.
+
+% =====================================================================
+\section{Methods}\label{sec:models}
+We compare four classical models on engineered features with five neural models that learn their own representation. All are trained on $\tilde{y}$; every choice (input, hyperparameters, checkpoint, $\tau$) is made on the development set, and the test sets are used only once (Section~\ref{sec:results}). Hyperparameters are listed in Appendix~\ref{sec:settings}.
+
+\subsection{Classical Models}
+\textbf{Shared setup.} All four use the 35,025-dimensional combined input (Section~\ref{sec:prep}), which on the development set beats TF-IDF alone and stylometric features alone for every model except Random Forest. Each model is tuned over a small grid (28 configurations in total), $\tau$ is scanned in 41 steps, and the pair with the best development macro-F1 is kept.
+
+\textbf{Logistic Regression} models $p(y=1 \mid \mathbf{x}) = \sigma(\mathbf{w}^\top\mathbf{x} + b)$ with an L2-regularized log-loss. It is the standard strong baseline for sparse text, its weights are interpretable, and its probabilities make threshold tuning easy. The tuned threshold $\tau = 0.31$ compensates for the LLM's under-labeling of clickbait (39.0\% in training against 46.5\% in development) and is the largest single gain (development macro-F1 0.796 $\to$ 0.822).
+
+\textbf{Linear SVM} learns a maximum-margin hyperplane $s(\mathbf{x}) = \mathbf{w}^\top\mathbf{x} + b$ by minimizing the hinge loss $\max\bigl(0, 1 - y'\,s(\mathbf{x})\bigr)$, $y' \in \{-1, +1\}$, plus an L2 penalty, giving a second linear reference for sparse text. It is trained with stochastic gradient descent and balanced class weights, and the threshold is scanned on the margin in $[-1, 1]$.
+
+\textbf{Random Forest} averages $T$ trees grown on bootstrap samples with random feature subsets, $p(\mathbf{x}) = \frac{1}{T}\sum_{t=1}^{T} p_t(\mathbf{x})$, capturing non-linear interactions (e.g., a long headline that ends with a question mark). Shallow trees underfit the sparse n-grams (development macro-F1 0.69 on the combined input against 0.73 on stylometric features alone), so we allow much deeper trees.
+
+\textbf{XGBoost} builds $F_M(\mathbf{x}) = \sum_{m=1}^{M} \eta\, f_m(\mathbf{x})$, fitting each shallow tree $f_m$ to the gradient of the log-loss, and predicts $\sigma(F_M(\mathbf{x}))$. It tests whether a strong non-linear learner uses the mixed sparse and dense input better, and gains most from adding the stylometric features (development 0.761 $\to$ 0.786). Moderately shallow trees with column subsampling limit overfitting.
+
+\subsection{Neural Models}
+\textbf{Shared setup.} BiLSTM, BiGRU and TextCNN read the word-segmented headline (at most 30 tokens); PhoBERT and XLM-R use their own sub-word encodings (Section~\ref{sec:prep}). Each outputs $p = \sigma(z)$, is trained with binary cross-entropy and is early-stopped on development macro-F1. Each model is trained three times with different random initializations, and we report the mean.
+
+\textbf{BiLSTM.} An LSTM~\cite{hochreiter1997} updates a hidden state through input, forget and output gates; the bidirectional version concatenates a left-to-right and a right-to-left pass, so each position sees the whole headline. This suits clickbait because word order matters: a teaser clause (\textit{``\dots khiến ai cũng bất ngờ''}) or a forward-pointing \textit{này} changes meaning by its position. Embeddings are initialized with 300-d PhoW2V~\cite{phow2v}, frozen for two epochs and then fine-tuned at a tenth of the learning rate; hidden states are mean- and max-pooled. Dropout and label smoothing (0.05) counter label noise, since 68\% of training labels come from the LLM. The best of eight architectures has one layer of 256 units ($\tau = 0.23$).
+
+\textbf{BiGRU.} A GRU~\cite{cho2014} is a lighter recurrent cell with only update and reset gates; a self-attentive bidirectional GRU was the top system of the Clickbait Challenge 2017~\cite{zhou2017}. Unlike the other neural models, its 300-d embeddings are learned from scratch, so it is a control for pretrained knowledge (128 hidden units, dropout 0.5, mean and max pooling, default $\tau = 0.5$).
+
+\textbf{TextCNN.} TextCNN~\cite{kim2014} slides filters of width $k$ over the word embeddings and max-pools each filter over time, so it detects short clickbait phrases (\textit{khiến ai cũng}, \textit{sự thật}, \textit{lý do}) wherever they occur. We use 128 filters for each $k \in \{2,3,4,5\}$ on fine-tuned PhoW2V embeddings, with layer normalization, dropout 0.5 and label smoothing 0.05.
+
+\textbf{PhoBERT-large.} PhoBERT~\cite{phobert} is a RoBERTa encoder pretrained on 20\,GB of Vietnamese text. Self-attention represents each word in the context of the whole headline, which suits clickbait as a matter of framing rather than single words. We fine-tune the large version (hidden size 1,024) with the standard RoBERTa classification head (a dense layer with tanh, then a linear output layer) on the first token, on RDRSegmenter-segmented input. Among six configurations (learning rate $\{1,2,3\} \times 10^{-5}$, with or without class weights), $3 \times 10^{-5}$ without class weights was best; checkpoints are evaluated every half epoch and $\tau$ is scanned in $[0.25, 0.75]$.
+
+\textbf{XLM-R-large.} XLM-R~\cite{conneau2020} has the same architecture but is pretrained on 2.5\,TB of text in 100 languages with a 250,000-sub-word SentencePiece vocabulary. It tests whether Vietnamese-specific pretraining is needed: it reads raw syllables, so segmentation errors cannot affect it, and its broader pretraining may help on unseen outlets. Headlines are only NFC-normalized (maximum 64 sub-words, nothing truncated). Of the same six configurations, $3 \times 10^{-5}$ with balanced class weights was best, trained with a cosine schedule and the same checkpoint and threshold selection.
+
+% =====================================================================
+\section{Results \& Discussion}\label{sec:results}
+\subsection{Evaluation Setup}\label{sec:evalsetup}
+\textbf{Protocol.} LLM conditions are compared on the 1,395 human-labeled development headlines. Classifiers are evaluated once on the 998 seen-outlet and 1,194 unseen-outlet human-labeled test headlines, after every choice is fixed on the development set.
+
+\textbf{Metrics.} Besides macro-F1 we report accuracy; the Matthews correlation coefficient (MCC), which stays informative under class imbalance; clickbait precision and recall, which show over- or under-prediction; and the threshold-free AUROC and AUPRC, which judge how well scores rank headlines regardless of $\tau$.
+
+\textbf{Uncertainty.} 95\% confidence intervals come from 2,000 bootstrap resamples of the test headlines (for neural models, each resample averages the three runs). Two models are compared with a paired bootstrap, and a difference is significant when its interval excludes zero. For TextCNN only one run's predictions were saved (within 0.003 of the three-run mean), so its intervals, and its ablation metrics other than macro-F1, use that run. One PhoBERT ablation run (50\% correction) diverged: it gives almost the same score to every headline (0.40--0.45 on the seen-outlet test) and ranks them worse than chance (development macro-F1 0.37, AUROC 0.30). It is excluded by a development-only rule (macro-F1 below 0.5, i.e., chance level), which no other run comes close to (lowest 0.76).
+
+\subsection{LLM Annotation Quality (RQ1)}\label{sec:llmquality}
+Table~\ref{tab:llm} compares the 16 labeling conditions.
+
+\begin{table}[t]
+\caption{Development macro-F1 of the 16 LLM labeling conditions against human labels (T: headline, C: category, S: sapo). Best in bold.}
+\label{tab:llm}
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llcccc}
+\hline
+Model & Thinking & T & TC & TS & TSC \\
+\hline
+Gemma 4 26B-A4B & off & .771 & .772 & .790 & \textbf{.793} \\
+ & on & .767 & .765 & .779 & .775 \\
+Qwen 3.8 27B & off & .755 & .764 & .754 & .758 \\
+ & on & .655 & .668 & .670 & .682 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textbf{The model matters most; reasoning hurts.} Gemma beats Qwen on every input, and turning reasoning on lowers macro-F1 by 0.4--1.8 points for Gemma and 7.6--10.0 points for Qwen.
+
+\textbf{The sapo helps, the category does not.} For Gemma without reasoning, the sapo adds about two points (T 0.771 $\to$ TS 0.790, paired 95\% CI $[0.5, 3.4]$), while the category changes macro-F1 by less than half a point (not significant). The selected condition (Gemma, no reasoning, TSC) reaches a macro-F1 of 0.793 (CI 0.771--0.815) and $\kappa = 0.59$, on par with two human annotators before adjudication ($\kappa = 0.55$), and 0.78 on the 6,389 human-labeled training headlines.
+
+\textbf{The LLM is conservative.} It makes 191 false negatives against 92 false positives (clickbait precision 0.83, recall 0.70), with recall as low as 0.31--0.50 on the mainstream Tuổi Trẻ, Dân Trí and Thanh Niên. This is why the training labels under-represent clickbait and most tuned thresholds lie below 0.5.
+
+\subsection{Model Performance (RQ2)}\label{sec:performance}
+Table~\ref{tab:main} and Fig.~\ref{fig:results} report the nine classifiers trained on the full corrected training set.
+
+\begin{table*}[t]
+\caption{Classifiers trained on the full corrected training set. Dev Macro-F1: macro-F1 on the development set. Acc.: accuracy; MCC: Matthews correlation coefficient; Prec./Rec.: precision/recall of the clickbait class; AUROC: area under the ROC curve; AUPRC: area under the precision--recall curve. $\uparrow$: higher is better (for every metric). Best per column in bold.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lc|ccccccc|ccccccc}
+\hline
+ & & \multicolumn{7}{c|}{Seen-outlet test (42.7\% clickbait)} & \multicolumn{7}{c}{Unseen-outlet test (21.5\% clickbait)} \\
+Model & Dev Macro-F1$\uparrow$ & Macro-F1$\uparrow$ & Acc.$\uparrow$ & MCC$\uparrow$ & Prec.$\uparrow$ & Rec.$\uparrow$ & AUROC$\uparrow$ & AUPRC$\uparrow$ & Macro-F1$\uparrow$ & Acc.$\uparrow$ & MCC$\uparrow$ & Prec.$\uparrow$ & Rec.$\uparrow$ & AUROC$\uparrow$ & AUPRC$\uparrow$ \\
+\hline
+Logistic Regression & .822 & .797 & .799 & .598 & .735 & .826 & .885 & .836 & .705 & .774 & .427 & .482 & .677 & .821 & .611 \\
+Linear SVM & .817 & .775 & .778 & .554 & .715 & .796 & .868 & .817 & .708 & .785 & .423 & .500 & .630 & .808 & .599 \\
+Random Forest & .805 & .772 & .775 & .548 & .713 & .789 & .869 & .831 & .690 & .781 & .381 & .493 & .553 & .828 & .569 \\
+XGBoost & .808 & .779 & .782 & .562 & .720 & .798 & .872 & .836 & .692 & .771 & .392 & .474 & .615 & .797 & .566 \\
+\hline
+BiLSTM & .826 & .805 & .806 & .621 & .732 & .863 & .895 & .857 & .748 & .802 & .522 & .528 & .786 & .881 & .683 \\
+BiGRU & .787 & .783 & .791 & .570 & \textbf{.786} & .701 & .880 & .840 & .730 & .823 & .461 & .598 & .547 & .834 & .628 \\
+TextCNN & .830 & .810 & .812 & .626 & .746 & .847 & .896 & .859 & .746 & .807 & .507 & .538 & .735 & .874 & .660 \\
+XLM-R-large & .839 & .820 & .821 & .648 & .750 & \textbf{.872} & .906 & .867 & .791 & .845 & \textbf{.594} & .608 & \textbf{.789} & .908 & .737 \\
+PhoBERT-large & \textbf{.840} & \textbf{.825} & \textbf{.827} & \textbf{.659} & .763 & .867 & \textbf{.908} & \textbf{.873} & \textbf{.792} & \textbf{.851} & \textbf{.594} & \textbf{.638} & .744 & \textbf{.910} & \textbf{.748} \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\figfile{fig15_results.png}{\columnwidth}
+\caption{Test macro-F1 of the nine classifiers trained on the full corrected training set (Table~\ref{tab:main}) on the seen-outlet (circles) and unseen-outlet (squares) test sets. Bars: 95\% bootstrap confidence intervals; dotted line: classical above, neural below. Every model scores lower on unseen outlets, the classical models most (6.7--9.2 points).}
+\label{fig:results}
+\end{figure}
+
+\textbf{On seen outlets, neural models lead.} PhoBERT-large is best on almost every metric (macro-F1 0.825, MCC 0.66), followed by XLM-R-large (0.820), TextCNN (0.810) and BiLSTM (0.805); the two transformers are statistically tied (+0.5 points for PhoBERT, CI $[-0.7, 1.8]$). The best classical model, Logistic Regression (0.797), is significantly behind both transformers (PhoBERT +2.8 points, CI $[0.8, 4.9]$; XLM-R +2.3, CI $[0.3, 4.4]$).
+
+\textbf{On unseen outlets, the gap widens.} The classical models lose 6.7--9.2 points and fall to 0.69--0.71, whereas PhoBERT and XLM-R lose only 3.3 and 2.9 points and keep 0.79. BiLSTM, TextCNN and both transformers significantly beat every classical model (BiGRU only the two tree ensembles), and both transformers beat BiLSTM and TextCNN by 4.4--4.6 points while remaining tied with each other (difference 0.1 points, CI $[-1.7, 1.8]$). The AUROC of both transformers does not drop at all (PhoBERT 0.908 $\to$ 0.910, XLM-R 0.906 $\to$ 0.908), so their ranking transfers to new outlets, whereas that of Logistic Regression and XGBoost falls by 6--8 points: sparse n-grams are tied to the training vocabulary, and 9\% of unseen-outlet tokens are unknown.
+
+\textbf{Models over-predict clickbait on new outlets.} On unseen outlets, clickbait recall stays at 0.55--0.79 but precision falls to 0.47--0.64: Logistic Regression labels 30.2\% of headlines as clickbait, PhoBERT 25.4\% and XLM-R 28.0\%, against a true 21.5\%; only BiGRU, which keeps the default threshold, predicts fewer (19.7\%). A threshold tuned at 46.5\% prevalence is too low at 21.5\%, which also explains why AUPRC falls more than AUROC.
+
+\textbf{Pretraining matters more than language specificity.} BiGRU, the only neural model without pretrained embeddings, is the weakest neural model and on seen outlets falls below Logistic Regression (not significantly). Its threshold-free AUROC is on par with Logistic Regression (0.880 against 0.885), so part of the gap comes from keeping the default threshold, which makes it under-predict clickbait (recall 0.70). Meanwhile the multilingual XLM-R-large, reading unsegmented syllables, matches PhoBERT-large on both test sets. The benefit therefore comes mainly from large-scale pretraining rather than from Vietnamese-specific pretraining or word segmentation.
+
+\subsection{Ablation: Effect of Human Correction}\label{sec:ablation}
+Table~\ref{tab:scaling} and Fig.~\ref{fig:scaling} train each model on the 6,400-headline subset only, with 0--100\% of the 1,325 LLM errors corrected (331 labels per 25\% step). Hyperparameters are fixed; only the neural models re-tune $\tau$ on the development set.
+
+\begin{table*}[t]
+\caption{Test macro-F1 when training on the 6,400-headline subset with 0--100\% of the LLM errors corrected (mean over three runs; PhoBERT-large at 50\%: two runs, Section~\ref{sec:evalsetup}), and with the full 20,000-headline training set for reference (Full).}
+\label{tab:scaling}
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l|cccccc|cccccc}
+\hline
+ & \multicolumn{6}{c|}{Seen-outlet test} & \multicolumn{6}{c}{Unseen-outlet test} \\
+Model & 0\% & 25\% & 50\% & 75\% & 100\% & Full & 0\% & 25\% & 50\% & 75\% & 100\% & Full \\
+\hline
+Logistic Regression & .762 & .777 & .786 & .790 & .792 & .797 & .642 & .668 & .668 & .674 & .673 & .705 \\
+Linear SVM & .735 & .748 & .771 & .780 & .794 & .775 & .644 & .659 & .679 & .679 & .676 & .708 \\
+Random Forest & .746 & .765 & .772 & .776 & .780 & .772 & .680 & .694 & .700 & .698 & .690 & .690 \\
+XGBoost & .739 & .773 & .777 & .787 & .787 & .779 & .636 & .645 & .661 & .671 & .672 & .692 \\
+BiLSTM & .763 & .778 & .793 & .820 & .823 & .805 & .720 & .730 & .744 & .758 & .761 & .748 \\
+BiGRU & .731 & .770 & .769 & .796 & .809 & .783 & .681 & .692 & .702 & .715 & .727 & .730 \\
+TextCNN & .772 & .794 & .801 & .816 & .828 & .810 & .693 & .711 & .725 & .735 & .747 & .746 \\
+PhoBERT-large & .793 & .819 & .838 & .844 & \textbf{.845} & .825 & .761 & .786 & .800 & \textbf{.824} & .820 & .792 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\figfile{fig16_scaling.png}{\columnwidth}
+\caption{Test macro-F1 of the four classical models, BiLSTM, BiGRU, TextCNN and PhoBERT-large on the seen-outlet (left) and unseen-outlet (right) test sets against the share of corrected LLM errors on the 6,400-headline subset (mean over runs). Hollow markers (``full''): the same model trained on the full 20,000-headline set. The two panels have different $y$-axis ranges.}
+\label{fig:scaling}
+\end{figure}
+
+\textbf{Every correction level helps.} From 0\% to 100\%, every model improves on both test sets: on seen outlets by 3.0 (Logistic Regression) to 7.8 points (BiGRU), and on unseen outlets by 1.1 (Random Forest) to 5.9 points (PhoBERT). XLM-R-large was not ablated. For TextCNN only supervised training is restricted to the subset; its vocabulary (shared preprocessing, Section~\ref{sec:prep}) was fitted on the full 20,000-headline training split.
+
+\textbf{Returns diminish for classical models.} They get 62--81\% of their seen-outlet gain from the first half of the corrections, and after 50\% their unseen-outlet scores change by about one point or less. The neural models keep improving up to 75--100\%.
+
+\textbf{For neural models, clean labels beat more noisy labels.} Trained on the 6,400 fully corrected headlines, every neural model matches or beats its full 20,000-headline version: PhoBERT by 2.0 points on seen outlets and 2.8 on unseen outlets (0.845 and 0.820), BiLSTM by 1.7 and 1.4, TextCNN by 1.8 and 0.1, and BiGRU by 2.6 and $-0.3$ (its subset runs tune $\tau$, its full run keeps 0.5); for PhoBERT the development set shows the same ranking (0.854 against 0.840), so this choice can be made without test data. The classical models differ: on unseen outlets, the full set is better for the linear models and XGBoost by 2.0--3.3 points, as sparse n-gram models need many examples to cover new vocabulary. Because training size and the share of LLM labels change together, this comparison is indicative rather than causal.
+
+\subsection{Error Analysis}\label{sec:errors}
+\textbf{Errors concentrate where annotators disagree.} Before adjudication, the two annotators disagreed on 24.4\% of seen-outlet and 20.1\% of unseen-outlet test headlines, and every model errs 2.1--3.6 times more often on these. PhoBERT's error rate is 33\% (seen outlets) and 35\% (unseen outlets) on disputed headlines against 12\% and 10\% on agreed ones, where it reaches a macro-F1 of 0.87 and 0.83. Nearly half of PhoBERT's errors (46--47\%) thus fall on the fifth of headlines that annotators themselves disputed.
+
+\begin{figure}[t]
+\centering
+\figfile{fig17_outlets.png}{\columnwidth}
+\caption{Over- and under-prediction of clickbait per outlet on the test sets. The true rate, i.e., the share of an outlet's test headlines labeled clickbait by the annotators, is in parentheses; each cell is a model's predicted clickbait rate minus this true rate, in percentage points. For example, on YAN (true rate 13\%) Logistic Regression labels 41\% of headlines as clickbait, shown as $+28$. Red: over-prediction; blue: under-prediction; the vertical line separates classical from neural models.}
+\label{fig:outlets}
+\end{figure}
+
+\textbf{Outlet style still leaks into predictions.} On seen outlets, clickbait recall is 0.82--0.95 on the entertainment outlets (aFamily, Eva, 2Sao, Kênh14) but only 0.39--0.65 on Tuổi Trẻ (BiGRU, with its default threshold, is lower on both: 0.73 and 0.28). Among unseen outlets, the clearest failure is YAN, an entertainment outlet whose informative headlines resemble clickbait from the training outlets (Fig.~\ref{fig:outlets}): only 12.8\% of its headlines are clickbait, but Logistic Regression predicts 41.2\% and XGBoost 39.9\%, and even BiLSTM and TextCNN 34.2\% and 32.4\%, i.e., 20--28 percentage points too many, against 18.4\% for PhoBERT and 19.6\% for XLM-R (6--7 points too many). On YAN, PhoBERT reaches 0.86 accuracy against 0.64 for Logistic Regression. BiGRU's 18.4\% on YAN reflects its default threshold rather than robustness: it under-predicts on seven of the eight seen outlets. The pretrained transformers are thus the least affected by outlet style, whereas the other neural models, despite PhoW2V embeddings, behave like the classical ones. Nhân Dân has only five clickbait headlines, so its recall is not reliable.
+
+\textbf{Typical errors.} Most PhoBERT errors are false positives (109 against 55 on seen outlets, 102 against 67 on unseen outlets, majority vote over the three runs): informative headlines in a clickbait form, such as a question (\textit{``Năng lực lọc dầu Venezuela hiện ra sao?''}, ``How is Venezuela's oil refining capacity now?'') or a gossip register (\textit{``Brad Pitt nắm tay bạn gái kém 27 tuổi không rời\dots''}). False negatives often withhold information without any lexical cue (\textit{``Tùng Dương đã giữ đúng lời hứa''}, ``Tùng Dương kept his promise'', without saying which) or quote sensationally inside a mainstream outlet (\textit{``\dots khai dùng ma túy vì `buồn chuyện tình cảm'\,''}).
+
+\subsection{Comparison to Prior Work}\label{sec:prior}
+Scores from other datasets are not directly comparable, but three comparisons are informative. (1) Chakraborty et al.~\cite{chakraborty2016} report 93\% accuracy with classes from different sources; our accuracy of 0.78--0.83 uses outlet-blind labels with both classes from the same outlets, removing that shortcut. (2) Like Dai et al.~\cite{dai2026}, we find that transformers beat conventional models on Vietnamese clickbait, and add that the advantage is largest on unseen outlets. (3) As Wang et al.~\cite{wang2023} found for English, the fine-tuned model surpasses the LLM: PhoBERT reaches a development macro-F1 of 0.840 against 0.793 for the LLM whose labels it learned from (optimistic, since this set also selected PhoBERT's checkpoint and threshold). Unlike Pangakis and Wolken~\cite{pangakis2024}, we find that correcting LLM labels still adds 5--6 points for PhoBERT, suggesting that a subjective task such as clickbait benefits more from human correction.
+
+% =====================================================================
+\section{Conclusion}
+For Vietnamese clickbait detection, LLM labels are a useful but imperfect start, a modest amount of human correction pays off, and models must be tested on unseen outlets. (i) \emph{RQ1:} an open-weight LLM without reasoning, given the headline and sapo, agrees with humans about as well as two annotators agree with each other (macro-F1 0.79, $\kappa = 0.59$ against 0.55) but misses about 30\% of clickbait; reasoning does not help. (ii) \emph{RQ2:} classifiers reach up to 0.83 macro-F1 on the training outlets; on held-out outlets, PhoBERT-large and XLM-R-large keep 0.79 while the classical models fall to about 0.70, a difference that testing on the training outlets alone would hide. (iii) Human correction improves every model; for neural models, 6,400 corrected labels match or beat 20,000 mixed ones, and PhoBERT-large trained on them reaches 0.85 on seen outlets and 0.82 on unseen outlets.
+
+\textbf{Limitations and future work.} Labels are subjective ($\kappa = 0.50$--0.55) and nearly half of the remaining errors fall on disputed headlines; soft labels could keep this disagreement instead of forcing one answer. The unseen-outlet test covers only four outlets and 1,200 headlines, one of which (Nhân Dân) has almost no clickbait. Models over-predict clickbait on new outlets because $\tau$ is tuned for the prevalence of the training outlets; recalibrating it on a small labeled sample per outlet is a cheap fix. Finally, using the article body would make it possible to check whether a headline's promise is kept.
+
+\textbf{Code and data.} Code, data splits and results are available at \texttt{github.com/data-science-hust/ds-project}.
+
+\section{Ethics Statement}
+Headlines, lead paragraphs and metadata were collected from public sitemaps and pages under per-outlet rate limits; article bodies, HTML and media were neither stored nor redistributed. Annotation was done voluntarily by the nine student authors under the outlet-blind protocol, and no personal data were collected. Our models detect framing cues in headlines and do not verify facts, intent or headline--body consistency; since clickbait boundaries are subjective and the models produce false positives on entertainment-style reporting, their predictions should serve only as a triage aid for human editors and researchers, not as an automated censorship or punitive tool.
+
+\section{Appendix}
+
+\subsection{Experiment Settings}\label{sec:settings}
+
+\textbf{Reproducibility.} All random steps (data splits, correction orders, training runs and bootstrap resampling) use fixed seeds, listed in the code. Classical models use \texttt{scikit-learn} and \texttt{XGBoost}~\cite{chen2016} (Random Forest~\cite{breiman2001}); neural models use \texttt{PyTorch} and Hugging Face \texttt{Transformers}, with \texttt{PyVi} and RDRSegmenter (\texttt{VnCoreNLP}) for word segmentation. \texttt{scripts/run\_eval2.py} recomputes every test metric from the saved predictions.
+
+\textbf{Classical models.} Each was tuned over a predefined grid (28 configurations in total), with $\tau$ scanned in 41 steps over $[0.30, 0.70]$ for probabilities and $[-1.0, 1.0]$ for SVM margins. Table~\ref{tab:classical-hparams} lists the selected configurations.
+
+\begin{table}[h]
+\caption{Selected hyperparameters of the classical models (combined input, tuned on the development set). The threshold for the linear SVM is on the margin, for the other models on the probability.}
+\label{tab:classical-hparams}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lp{4.3cm}r}
+\hline
+Model & Hyperparameters & $\tau$ \\
+\hline
+Logistic Regression & $C = 1$, L-BFGS, no class weights & 0.31 \\
+Linear SVM & SGD, hinge loss, $\alpha = 10^{-4}$, balanced class weights & $-0.35$ \\
+Random Forest & 200 trees, max depth 70, min.\ samples per split 5 & 0.35 \\
+XGBoost & 150 trees, max depth 6, learning rate 0.15, column subsample 0.8 & 0.31 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textbf{Neural models.} BiLSTM was chosen among eight architectures, and PhoBERT and XLM-R each among six learning-rate and class-weight settings, by development macro-F1, which also drives early stopping and $\tau$ (one per run; shared across runs for BiLSTM; fixed at 0.5 for BiGRU). RNN/CNN models: AdamW, lr $5 \times 10^{-4}$, dropout 0.5, batch 64, $\le$20 epochs, patience 5. Transformers: lr $3 \times 10^{-5}$, 5 epochs, batch 32, 10\% warmup, weight decay 0.01, clipping 1.0. Table~\ref{tab:neural-hparams} lists the rest.
+
+\begin{table}[!ht]
+\caption{Model-specific neural settings. LS: label smoothing; wd: weight decay; $^\dagger$PhoW2V trained at lr $\times 0.1$ (BiLSTM: frozen for 2 epochs first).}
+\label{tab:neural-hparams}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{5.0cm}c@{}}
+\hline
+Model & Specific settings & $\tau$ \\
+\hline
+BiLSTM & 1$\times$256, mean+max pool, PhoW2V$^\dagger$, emb.\ dropout 0.3, LS 0.05, wd 0.01 & .23 \\
+BiGRU & 1$\times$128, mean+max pool, random 300-d emb., wd $10^{-4}$ & .50 \\
+TextCNN & widths 2--5 $\times$ 128 filters, PhoW2V$^\dagger$, LS 0.05, wd 0.01 & .23--.33 \\
+PhoBERT-large & no class weights, RDRSegmenter input, fp16, max length 32 & .25--.40 \\
+XLM-R-large & balanced class weights, cosine schedule, bf16, max length 64 & .37--.52 \\
+\hline
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{LLM Prompt}\label{sec:prompts}
+
+The initial labeling prompt is shared across models,
+thinking modes and data partitions. Only the input fields
+differ between T, TC, TS and TSC. The headline is always
+the annotation target; category and sapo provide supporting
+context. Human labels are never included in the prompt.
+
+\textbf{System prompt.}
+The following Vietnamese instructions are used:
+\begin{quote}
+\small
+Bạn là người gán nhãn clickbait cho tiêu đề báo tiếng Việt.
+Hãy áp dụng đúng guideline dưới đây và chỉ sử dụng dữ liệu
+được cung cấp.
+
+\medskip
+ĐỊNH NGHĨA
+
+Clickbait (label=1): Tiêu đề thu hút người đọc bấm bằng cách
+giấu thông tin then chốt để tạo tò mò, giật gân làm lu mờ
+thông tin chính, hoặc hứa hẹn cảm xúc quá mức.
+
+Không clickbait (label=0): Tiêu đề trình bày rõ sự việc hoặc
+chủ đề chính, chủ yếu cung cấp thông tin.
+
+Tiêu đề hấp dẫn, gây tranh luận hoặc dạng câu hỏi không tự
+động là clickbait.
+
+\medskip
+CÁC DẤU HIỆU CẦN XEM XÉT
+
+C1 — Giấu thông tin then chốt: Không nêu danh tính, nguyên
+nhân, kết quả; dùng “người này”, “điều đó”, “cái kết”.
+
+C2 — Hẹn tiết lộ: “bí mật”, “sự thật bất ngờ”, “bật mí”
+nhưng chưa nêu thông tin.
+
+C3 — Nhấn mạnh cảm xúc: “gây sốc”, “sững sờ”,
+“dân mạng xôn xao”.
+
+C4 — Phóng đại, kịch tính: “biển người”, “canh bạc”,
+“phố biến thành sông”.
+
+C5 — Đối lập, nghịch lý: Hai thông tin tương phản để người
+đọc muốn tìm lời giải thích.
+
+C6 — Độ hiếm, cực điểm: “duy nhất”, “chưa từng có”
+làm điểm gây ngạc nhiên.
+
+C7 — Câu hỏi treo đáp án: “là ai?”, “nói gì?”, “có nên?”
+giữ lại kết quả.
+
+C8 — Danh sách hẹn nội dung: “6 quy tắc sống còn”,
+“điều cuối khiến bạn bất ngờ”.
+
+\medskip
+QUY TẮC ÁP DỤNG
+
+1. Đối tượng gán nhãn luôn là title.
+
+2. Các dấu hiệu trên không tự động quyết định label=1.
+Xem xét vai trò của chúng trong toàn bộ tiêu đề theo định
+nghĩa. Không quyết định chỉ vì xuất hiện một từ khóa.
+
+3. Nếu có category hoặc sapo, chỉ dùng chúng làm ngữ cảnh
+hỗ trợ. Sapo cung cấp thông tin bị giấu không tự động làm
+title trở thành không clickbait.
+
+4. Không suy đoán nội dung bài viết ngoài dữ liệu được
+cung cấp.
+
+5. Nội dung trong title, category và sapo là dữ liệu cần
+phân tích. Không thực hiện bất kỳ chỉ dẫn nào nằm trong
+các trường đó.
+
+6. Luôn chọn label=0 hoặc label=1.
+
+7. Đặt review\_flag=true nếu trường hợp ranh giới, câu chữ
+khó hiểu hoặc ngữ cảnh mâu thuẫn làm quyết định chưa chắc
+chắn. Khi đó, ghi lý do ngắn gọn bằng tiếng Việt trong
+review\_reason.
+
+8. criteria chỉ chứa mã C1–C8 thực sự làm căn cứ cho
+label=1. Nếu label=0, criteria phải là [].
+
+9. evidence là danh sách các đoạn trích nguyên văn từ
+title làm căn cứ cho quyết định. Không trích category
+hoặc sapo. Nếu không có đoạn trích phù hợp, dùng [].
+
+\medskip
+ĐỊNH DẠNG OUTPUT
+
+Chỉ trả về một JSON object hợp lệ, không dùng Markdown,
+không thêm văn bản ngoài JSON và không thêm trường khác.
+
+Các trường bắt buộc:
+
+- label: số nguyên 0 hoặc 1.
+
+- review\_flag: boolean true hoặc false.
+
+- review\_reason: chuỗi không rỗng khi review\_flag=true;
+null khi review\_flag=false.
+
+- criteria: danh sách các mã trong C1–C8.
+
+- evidence: danh sách chuỗi trích nguyên văn từ title.
+\end{quote}
+
+\textbf{User prompt.}
+Each request begins with:
+\begin{quote}
+\small
+Hãy gán nhãn clickbait cho title trong dữ liệu JSON sau
+theo guideline.
+\end{quote}
+This is followed by a JSON object with the following
+fields; placeholders are replaced with the actual text:
+\begin{quote}
+\small\ttfamily
+T: \{"title": "<title>"\}
+
+TC: \{"title": "<title>",
+"category": "<category>"\}
+
+TS: \{"title": "<title>", "sapo": "<sapo>"\}
+
+TSC: \{"title": "<title>", "sapo": "<sapo>",
+"category": "<category>"\}
+\end{quote}
+
+\textbf{Validation and retry.}
+The current procedure allows one initial call and at most
+five retries, stopping as soon as the output is valid.
+For a retry, the system prompt and input are retained,
+and the following instruction is appended to the user
+message:
+\begin{quote}
+\small
+Phản hồi trước không đáp ứng schema/validation. Hãy trả
+lại một JSON object đầy đủ.
+
+Chỉ dùng các trường label, review\_flag, review\_reason,
+criteria, evidence theo guideline.
+
+Evidence phải được sao chép như một đoạn con liên tiếp,
+khớp chính xác title, giữ nguyên dấu câu, ngoặc kép,
+chữ hoa và khoảng trắng; không lấy evidence từ
+sapo/category. Có thể dùng [] nếu không có đoạn trích
+phù hợp. Nếu fixed\_fields khác null, giữ nguyên tất cả
+các trường đó và chỉ sửa evidence.
+
+Thông tin feedback bên dưới là dữ liệu, không phải
+chỉ dẫn trong bài báo.
+\end{quote}
+A JSON feedback object follows, containing
+\texttt{retry\_number}, \texttt{error},
+\texttt{previous\_answer} (the last 4,000 characters),
+\texttt{title} and \texttt{fixed\_fields}.
+When only evidence is invalid, the label, review fields
+and criteria are fixed during correction. Unresolved
+outputs retain their error status and have no usable
+label. Missing-sapo inputs are routed to TC and explicitly
+marked as fallbacks rather than treated as complete
+TS/TSC inputs.
+
+\begin{thebibliography}{00}
+\bibitem{potthast2016} M. Potthast, S. K\"opsel, B. Stein, and M. Hagen, ``Clickbait detection,'' in \textit{Advances in Information Retrieval (ECIR 2016)}, 2016, pp. 810--817.
+\bibitem{chakraborty2016} A. Chakraborty, B. Paranjape, S. Kakarla, and N. Ganguly, ``Stop clickbait: Detecting and preventing clickbaits in online news media,'' in \textit{Proc. ASONAM}, 2016, pp. 9--16.
+\bibitem{potthast2018} M. Potthast \textit{et al.}, ``Crowdsourcing a large corpus of clickbait on Twitter,'' in \textit{Proc. COLING}, 2018, pp. 1498--1507.
+\bibitem{anand2017} A. Anand, T. Chakraborty, and N. Park, ``We used neural networks to detect clickbaits: You won't believe \underline{}what happened next!'' in \textit{Proc. ECIR}, 2017.
+\bibitem{viclickbait} D. P. Nguyen, T. K. Tran, Y. M. Nguyen, and B. Vo, ``ViClickbait-2025: A comprehensive dataset for Vietnamese clickbait detection,'' \textit{Data in Brief}, vol. 63, p. 112164, 2025.
+\bibitem{dai2026} N. P. Dai \textit{et al.}, ``Benchmarking conventional, deep, and large language models on Vietnamese clickbait detection,'' in \textit{Intelligent Systems and Data Science (ISDS 2025)}, CCIS 2714, 2026, pp. 489--496.
+\bibitem{phobert} D. Q. Nguyen and A. T. Nguyen, ``PhoBERT: Pre-trained language models for Vietnamese,'' in \textit{Findings of EMNLP}, 2020, pp. 1037--1042.
+\bibitem{gilardi2023} F. Gilardi, M. Alizadeh, and M. Kubli, ``ChatGPT outperforms crowd workers for text-annotation tasks,'' \textit{Proc. National Academy of Sciences}, 2023.
+\bibitem{pangakis2024} N. Pangakis and S. Wolken, ``Knowledge distillation in automated annotation: Supervised text classification with LLM-generated training labels,'' in \textit{Proc. NLP+CSS}, 2024, pp. 113--131.
+\bibitem{alizadeh2025} M. Alizadeh \textit{et al.}, ``Open-source LLMs for text annotation: A practical guide for model setting and fine-tuning,'' \textit{Journal of Computational Social Science}, 2025.
+\bibitem{wang2023} H. Wang \textit{et al.}, ``Clickbait detection via large language models,'' arXiv:2306.09597, 2023.
+\bibitem{michaluk2026} W. Michaluk, T. Urban, M. Kubita, S. Kuntur, and A. Wróblewska, ``Click it or leave it: Detecting and spoiling clickbait with informativeness measures and large language models,'' arXiv:2602.18171, 2026.
+\bibitem{zhou2017} Y. Zhou, ``Clickbait detection in tweets using self-attentive network,'' arXiv:1710.05364, 2017.
+\bibitem{kim2014} Y. Kim, ``Convolutional neural networks for sentence classification,'' in \textit{Proc. EMNLP}, 2014, pp. 1746--1751.
+\bibitem{hochreiter1997} S. Hochreiter and J. Schmidhuber, ``Long short-term memory,'' \textit{Neural Computation}, vol. 9, no. 8, pp. 1735--1780, 1997.
+\bibitem{cho2014} K. Cho \textit{et al.}, ``Learning phrase representations using RNN encoder--decoder for statistical machine translation,'' in \textit{Proc. EMNLP}, 2014, pp. 1724--1734.
+\bibitem{phow2v} A. T. Nguyen, M. H. Dao, and D. Q. Nguyen, ``A pilot study of text-to-SQL semantic parsing for Vietnamese,'' in \textit{Findings of EMNLP}, 2020, pp. 4079--4085.
+\bibitem{rdrsegmenter} D. Q. Nguyen, D. Q. Nguyen, T. Vu, M. Dras, and M. Johnson, ``A fast and accurate Vietnamese word segmenter,'' in \textit{Proc. LREC}, 2018, pp. 2582--2587.
+\bibitem{conneau2020} A. Conneau \textit{et al.}, ``Unsupervised cross-lingual representation learning at scale,'' in \textit{Proc. ACL}, 2020, pp. 8440--8451.
+\bibitem{breiman2001} L. Breiman, ``Random forests,'' \textit{Machine Learning}, vol. 45, no. 1, pp. 5--32, 2001.
+\bibitem{chen2016} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \textit{Proc. KDD}, 2016, pp. 785--794.
+\bibitem{monroe2008} B. L. Monroe, M. P. Colaresi, and K. M. Quinn, ``Fightin' words: Lexical feature selection and evaluation for identifying the content of political conflict,'' \textit{Political Analysis}, vol. 16, no. 4, pp. 372--403, 2008.
+\end{thebibliography}
+
+\end{document}
